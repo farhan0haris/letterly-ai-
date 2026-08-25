@@ -11,3 +11,71 @@
   width: 100%;
   height: 100%;
 }
+
+.elastic-mesh-fallback {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--color-bg-secondary), var(--color-card));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.fallback-card {
+  width: 100%;
+  max-width: 240px;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fallback-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fallback-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.fallback-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-border);
+}
+
+.fallback-badge {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--color-success);
+  background-color: rgba(16, 185, 129, 0.1);
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+}
+
+.fallback-card-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fallback-line {
+  height: 4px;
+  background-color: var(--color-border);
+  border-radius: 2px;
+}
+
+.fallback-line.line-lg { width: 90%; }
+.fallback-line.line-md { width: 70%; }
+.fallback-line.line-sm { width: 45%; }

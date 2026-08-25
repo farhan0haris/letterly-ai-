@@ -4,12 +4,14 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Toast from './components/Toast';
 import Landing from './pages/Landing';
-import Generator from './pages/Generator';
+import Generator from './pages/Generator'; // keep imported for any direct reference or safe keeping
 import History from './pages/History';
 import About from './pages/About';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
 import NotFound from './pages/NotFound';
+import Workspace from './pages/Workspace';
+import Dashboard from './pages/Dashboard';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -63,6 +65,8 @@ function App() {
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/generator" element={<Generator />} />
+          <Route path="/workspace" element={<Workspace />} />
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/history" element={<History />} />
           <Route path="/about" element={<About />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />

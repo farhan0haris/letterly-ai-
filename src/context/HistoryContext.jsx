@@ -13,14 +13,42 @@ export const useHistory = () => {
 };
 
 export const HistoryProvider = ({ children }) => {
+  // Legacy History (for backward compatibility)
   const [history, setHistory] = useState(() => {
     return getItem(STORAGE_KEYS.HISTORY, []);
   });
 
+  // New Application Workspace State
+  const [applications, setApplications] = useState(() => {
+    return getItem('letterly-applications', []);
+  });
+
+  const [savedResumes, setSavedResumes] = useState(() => {
+    return getItem('letterly-resumes', []);
+  });
+
+  const [activeResume, setActiveResumeState] = useState(() => {
+    return getItem('letterly-active-resume', null);
+  });
+
+  // Sync with LocalStorage
   useEffect(() => {
     setItem(STORAGE_KEYS.HISTORY, history);
   }, [history]);
 
+  useEffect(() => {
+    setItem('letterly-applications', applications);
+  }, [applications]);
+
+  useEffect(() => {
+    setItem('letterly-resumes', savedResumes);
+  }, [savedResumes]);
+
+  useEffect(() => {
+    setItem('letterly-active-resume', activeResume);
+  }, [activeResume]);
+
+  // Legacy History Handlers
   const addToHistory = useCallback((item) => {
     const newItem = {
       ...item,
@@ -49,6 +77,102 @@ export const HistoryProvider = ({ children }) => {
     );
   }, [history]);
 
+  // New Application Handlers
+  const addApplication = useCallback((app) => {
+    const newApp = {
+      ...app,
+      id: app.id || Date.now().toString(),
+      date: app.date || new Date().toISOString(),
+      status: app.status || 'Draft',
+      notes: app.notes || '',
+      documents: app.documents || {
+        coverLetter: '',
+        shortCoverLetter: '',
+        recruiterEmail: '',
+        applicationEmail: '',
+        linkedinConnection: '',
+        linkedinFollowUp: ''
+      }
+    };
+    setApplications((prev) => [newApp, ...prev]);
+
+    // Also add to legacy history if a cover letter was generated
+    if (newApp.documents?.coverLetter) {
+      addToHistory({
+        id: newApp.id,
+        company: newApp.companyName,
+        position: newApp.hiringPosition,
+        content: newApp.documents.coverLetter,
+        tone: newApp.tone || 'professional',
+        generationTime: newApp.generationTime || 'N/A',
+        date: newApp.date
+      });
+    }
+    return newApp;
+  }, [addToHistory]);
+
+  const updateApplication = useCallback((id, updatedFields) => {
+    setApplications((prev) =>
+      prev.map((app) => (app.id === id ? { ...app, ...updatedFields } : app))
+    );
+  }, []);
+
+  const deleteApplication = useCallback((id) => {
+    setApplications((prev) => prev.filter((app) => app.id !== id));
+    // Also delete from legacy history if present
+    deleteFromHistory(id);
+  }, [deleteFromHistory]);
+
+  const duplicateApplication = useCallback((id) => {
+    const appToDup = applications.find((app) => app.id === id);
+    if (!appToDup) return;
+    const dup = {
+      ...appToDup,
+      id: Date.now().toString(),
+      companyName: `${appToDup.companyName} (Copy)`,
+      date: new Date().toISOString(),
+    };
+    setApplications((prev) => [dup, ...prev]);
+    if (dup.documents?.coverLetter) {
+      addToHistory({
+        id: dup.id,
+        company: dup.companyName,
+        position: dup.hiringPosition,
+        content: dup.documents.coverLetter,
+        tone: dup.tone || 'professional',
+        generationTime: dup.generationTime || 'N/A',
+        date: dup.date
+      });
+    }
+  }, [applications, addToHistory]);
+
+  // Resume Profile Handlers
+  const saveResumeProfile = useCallback((profile) => {
+    const newProfile = {
+      ...profile,
+      id: profile.id || Date.now().toString(),
+      date: new Date().toISOString()
+    };
+    setSavedResumes((prev) => {
+      const exists = prev.some((p) => p.id === newProfile.id);
+      if (exists) {
+        return prev.map((p) => (p.id === newProfile.id ? newProfile : p));
+      }
+      return [newProfile, ...prev];
+    });
+    setActiveResumeState(newProfile);
+    return newProfile;
+  }, []);
+
+  const setActiveResume = useCallback((profile) => {
+    setActiveResumeState(profile);
+  }, []);
+
+  const deleteResumeProfile = useCallback((id) => {
+    setSavedResumes((prev) => prev.filter((p) => p.id !== id));
+    setActiveResumeState((prev) => (prev && prev.id === id ? null : prev));
+  }, []);
+
   const contextValue = useMemo(
     () => ({
       history,
@@ -56,8 +180,35 @@ export const HistoryProvider = ({ children }) => {
       deleteFromHistory,
       clearHistory,
       searchHistory,
+      // New fields
+      applications,
+      savedResumes,
+      activeResume,
+      addApplication,
+      updateApplication,
+      deleteApplication,
+      duplicateApplication,
+      saveResumeProfile,
+      setActiveResume,
+      deleteResumeProfile,
     }),
-    [history, addToHistory, deleteFromHistory, clearHistory, searchHistory]
+    [
+      history,
+      addToHistory,
+      deleteFromHistory,
+      clearHistory,
+      searchHistory,
+      applications,
+      savedResumes,
+      activeResume,
+      addApplication,
+      updateApplication,
+      deleteApplication,
+      duplicateApplication,
+      saveResumeProfile,
+      setActiveResume,
+      deleteResumeProfile,
+    ]
   );
 
   return (

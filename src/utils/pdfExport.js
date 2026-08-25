@@ -90,3 +90,23 @@ export const exportToPDF = (content, companyName = '', position = '', template =
 
   doc.save(filename);
 };
+
+export const exportToDOCX = (content, companyName = '', position = '', docType = 'Document') => {
+  const header = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><title>${docType}</title><style>body { font-family: Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #111111; }</style></head>
+  <body>`;
+  const footer = `</body></html>`;
+  const html = header + `<h2>${companyName}</h2><h3>${position}</h3><h4>${docType}</h4><p>${content.replace(/\n/g, '<br>')}</p>` + footer;
+  const blob = new Blob(['\ufeff' + html], {
+    type: 'application/msword'
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = companyName 
+    ? `${companyName.replace(/[^a-zA-Z0-9]/g, '_')}_${docType.replace(/[^a-zA-Z0-9]/g, '_')}.doc`
+    : `${docType.replace(/[^a-zA-Z0-9]/g, '_')}.doc`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+};

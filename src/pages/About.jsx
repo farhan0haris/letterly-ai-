@@ -1,6 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Sparkles, Code, Palette, BrainCircuit, Download, Shield, Mail, User, HeartHandshake } from 'lucide-react';
+import { Sparkles, Code, BrainCircuit, Download, Shield, Mail, User, HeartHandshake } from 'lucide-react';
 import './About.css';
 
 const InstagramSvg = ({ size = 22, className = '' }) => (
@@ -24,7 +24,7 @@ const InstagramSvg = ({ size = 22, className = '' }) => (
 const TechCard = ({ icon: Icon, title, description }) => (
   <div className="tech-card">
     <div className="tech-icon-wrapper">
-      <Icon className="tech-icon" size={24} />
+      <Icon className="tech-icon" size={20} />
     </div>
     <div className="tech-content">
       <h3 className="tech-title">{title}</h3>
@@ -36,37 +36,52 @@ const TechCard = ({ icon: Icon, title, description }) => (
 export default function About() {
   const technologies = [
     { icon: Sparkles, title: 'Groq AI (Llama 3.3)', description: 'Ultra-fast AI inference for natural language generation and understanding.' },
-    { icon: Code, title: 'React + Vite', description: 'Modern frontend framework with lightning-fast build tool.' },
-    { icon: Palette, title: 'Star Wars Modern Theme', description: 'Galactic professional UI with responsive light & dark mode support.' },
-    { icon: BrainCircuit, title: 'Prompt Engineering', description: 'Carefully crafted prompts to generate high-quality cover letters.' },
-    { icon: Download, title: 'PDF Export', description: 'Professional PDF generation with proper formatting and layout.' },
-    { icon: Shield, title: 'Privacy Focused', description: 'All data stays in your browser with no server-side storage.' }
+    { icon: Code, title: 'React & Vite', description: 'Lightning-fast reactive client application architecture.' },
+    { icon: BrainCircuit, title: 'Local AI Parsing', description: 'Advanced heuristics to structure experience lists inside browser memory.' },
+    { icon: Download, title: 'Document Exporter', description: 'Lightweight PDF and Word formatting engine ready for submission.' }
   ];
 
   return (
     <div className="about-page">
       <Helmet>
-        <title>About Letterly AI - The App & Developer</title>
-        <meta name="description" content="Learn about the technology stack behind Letterly AI, built with React and Groq AI, and get to know the developer." />
+        <title>About Letterly AI - Our Mission & Privacy</title>
+        <meta name="description" content="Learn about Letterly AI, our privacy philosophy, and how we help candidates land roles faster with tailored application materials." />
         <link rel="canonical" href="https://letterly-ai.vercel.app/about" />
       </Helmet>
+      
       <div className="about-container">
-        
+        {/* Section 1: Introduction & Mission */}
         <section className="about-section">
           <h1 className="page-title">
-            <Sparkles size={32} className="title-icon" />
             About Letterly AI
           </h1>
           <div className="content-card">
-            <p className="about-description">
-              Letterly AI is an intelligent cover letter generator that leverages Groq AI to create personalized, ATS-friendly cover letters. Simply upload your resume, paste the job description, and let AI do the heavy lifting.
+            <p className="about-lead">
+              Letterly AI is a professional career workspace designed to remove the frustration from repetitive job applications. 
             </p>
-            <p className="about-note">
-              Designed and developed with a focus on practical AI application, responsive frontend architecture, and modern UX design principles.
+            <p className="about-description">
+              We believe candidates stand out best when their application materials directly address a role's unique requirements. Instead of sending generic cover letters, Letterly AI parses your resume profile, structures job requirements, checks ATS keyword matches, and drafts customized outreach packages in seconds.
             </p>
           </div>
         </section>
 
+        {/* Section 2: Privacy Philosophy */}
+        <section className="about-section">
+          <div className="content-card privacy-card">
+            <div className="privacy-header">
+              <Shield size={24} className="privacy-icon" />
+              <h2>Privacy by Design</h2>
+            </div>
+            <p className="about-description">
+              Your professional details belong to you. Letterly AI operates under a strict local-first privacy model. Resumes, pasted job descriptions, and generated letters are stored solely inside your browser's local memory cache. 
+            </p>
+            <p className="about-description">
+              We run zero databases or server-side logging systems to collect your personal details. If you use a custom Groq API key, it is saved securely on your device and sent directly to the Groq API endpoint without intermediary tracking.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 3: Technology Stack */}
         <section className="about-section">
           <h2 className="section-heading">Technology Stack</h2>
           <div className="tech-grid">
@@ -76,9 +91,10 @@ export default function About() {
           </div>
         </section>
 
+        {/* Section 4: Developer & Contact */}
         <section className="about-section">
           <h2 className="section-heading">
-            <User size={24} className="heading-icon" />
+            <User size={20} className="heading-icon" />
             Developer & Feedback
           </h2>
           <div className="dev-card">
@@ -86,23 +102,23 @@ export default function About() {
               <div className="dev-avatar-glow">FH</div>
               <div>
                 <h3 className="dev-name">Farhan Haris</h3>
-                <span className="dev-role">Full-Stack Developer</span>
+                <span className="dev-role">Software Engineer & Designer</span>
               </div>
             </div>
 
             <div className="dev-feedback-box">
               <p className="feedback-title">
-                <HeartHandshake size={20} /> Have Feedback or Need Help?
+                <HeartHandshake size={18} /> Have suggestions or need assistance?
               </p>
               <p className="feedback-text">
-                If you have any suggestions, feature requests, or need assistance using Letterly AI, feel free to reach out to me!
+                Letterly AI is actively built to support modern job seekers. If you have feature requests, visual suggestions, or feedback, feel free to get in touch.
               </p>
             </div>
 
             <div className="dev-contact-grid">
               <a href="mailto:farhanharis100@gmail.com" className="contact-card">
                 <div className="contact-icon email-icon">
-                  <Mail size={22} />
+                  <Mail size={20} />
                 </div>
                 <div className="contact-details">
                   <span className="contact-label">Email</span>
@@ -112,7 +128,7 @@ export default function About() {
 
               <a href="https://instagram.com/_farhan.haris" target="_blank" rel="noopener noreferrer" className="contact-card">
                 <div className="contact-icon insta-icon">
-                  <InstagramSvg size={22} />
+                  <InstagramSvg size={20} />
                 </div>
                 <div className="contact-details">
                   <span className="contact-label">Instagram</span>
@@ -120,37 +136,8 @@ export default function About() {
                 </div>
               </a>
             </div>
-
-            <div className="dev-note">
-              <p>Designed and built with passion to make career tools accessible, intelligent, and elegant.</p>
-            </div>
           </div>
         </section>
-
-        <section className="about-section">
-          <h2 className="section-heading">Application Info</h2>
-          <div className="project-card">
-            <div className="info-grid">
-              <div className="info-item">
-                <span className="info-label">Application</span>
-                <span className="info-value">Letterly AI — Cover Letter Generator</span>
-              </div>
-              <div className="info-item">
-                <span className="info-label">AI Model</span>
-                <span className="info-value">Groq AI — Llama 3.3 70B</span>
-              </div>
-              <div className="info-item">
-                <span className="info-label">Architecture</span>
-                <span className="info-value">Client-side Single Page Application</span>
-              </div>
-              <div className="info-item">
-                <span className="info-label">Data Privacy</span>
-                <span className="info-value">100% Local Browser Storage</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
       </div>
     </div>
   );

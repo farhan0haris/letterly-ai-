@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Renderer, Geometry, Program, Mesh, Texture } from 'ogl';
 
 import './ElasticMesh.css';
@@ -143,6 +143,7 @@ const ElasticMesh = ({
   style,
   ...rest
 }) => {
+  const [webGlError, setWebGlError] = useState(false);
   const containerRef = useRef(null);
 
   const propsRef = useRef({});
@@ -172,8 +173,15 @@ const ElasticMesh = ({
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const renderer = new Renderer({ alpha: true, antialias: true, dpr: Math.min(window.devicePixelRatio || 1, 2) });
-    const gl = renderer.gl;
+    let renderer, gl;
+    try {
+      renderer = new Renderer({ alpha: true, antialias: true, dpr: Math.min(window.devicePixelRatio || 1, 2) });
+      gl = renderer.gl;
+    } catch (e) {
+      console.warn('WebGL support is disabled or failed to initialize, showing fallback:', e);
+      setWebGlError(true);
+      return;
+    }
     gl.clearColor(0, 0, 0, 0);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -542,7 +550,14 @@ const ElasticMesh = ({
       const kLerp = 1 - Math.exp(-Math.max(dt, 1e-4) / tau);
       pointer.x += (pointer.tx - pointer.x) * kLerp;
       pointer.y += (pointer.ty - pointer.y) * kLerp;
-      pointer.active = pointer.targetActive;
+      if (!pointer.targetActive && !reduceMotion) {
+        const time = now * 0.0012;
+        pointer.tx = Math.sin(time) * 0.16;
+        pointer.ty = Math.cos(time * 0.7) * 0.12;
+        pointer.active = true;
+      } else {
+        pointer.active = pointer.targetActive;
+      }
 
       accTime += dt;
       let sub = 0;
@@ -577,6 +592,25 @@ const ElasticMesh = ({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [image, resolution]);
+
+  if (webGlError) {
+    return (
+      <div className={`elastic-mesh-fallback ${className}`} style={style} {...rest}>
+        <div className="fallback-card">
+          <div className="fallback-card-header">
+            <div className="fallback-dots"><span></span><span></span><span></span></div>
+            <div className="fallback-badge">ATS MATCH: 99%</div>
+          </div>
+          <div className="fallback-card-lines">
+            <div className="fallback-line line-lg"></div>
+            <div className="fallback-line line-md"></div>
+            <div className="fallback-line line-lg"></div>
+            <div className="fallback-line line-sm"></div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div ref={containerRef} className={`elastic-mesh${className ? ` ${className}` : ''}`} style={style} {...rest} />

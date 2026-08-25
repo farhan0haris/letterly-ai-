@@ -34,7 +34,7 @@
 .content-card, .dev-card, .project-card {
   background-color: var(--color-card);
   border: 1px solid var(--color-border);
-  border-radius: 18px;
+  border-radius: var(--radius-xl);
   padding: 28px 32px;
   box-shadow: var(--shadow-sm);
 }
@@ -63,7 +63,7 @@
 .tech-card {
   background-color: var(--color-card);
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   padding: 20px;
   box-shadow: var(--shadow-sm);
   transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease-out;

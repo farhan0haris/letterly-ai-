@@ -51,13 +51,18 @@ const Navbar = () => {
 
         <div className={`navbar-links ${isOpen ? 'open' : ''}`}>
           <NavLink to="/" className="nav-link" onClick={() => setIsOpen(false)} end>Home</NavLink>
-          <NavLink to="/generator" className="nav-link" onClick={() => setIsOpen(false)}>Generator</NavLink>
+          <a href="/#how-it-works" className="nav-link" onClick={() => setIsOpen(false)}>How It Works</a>
+          <a href="/#features" className="nav-link" onClick={() => setIsOpen(false)}>Features</a>
+          <NavLink to="/dashboard" className="nav-link" onClick={() => setIsOpen(false)}>Dashboard</NavLink>
+          <NavLink to="/workspace" className="nav-link" onClick={() => setIsOpen(false)}>Workspace</NavLink>
           <NavLink to="/history" className="nav-link" onClick={() => setIsOpen(false)}>History</NavLink>
           <NavLink to="/about" className="nav-link" onClick={() => setIsOpen(false)}>About</NavLink>
+          <NavLink to="/workspace" className="btn btn-primary mobile-cta" onClick={() => setIsOpen(false)}>Get Started</NavLink>
         </div>
 
         <div className="navbar-actions">
           <ThemeToggle />
+          <NavLink to="/workspace" className="btn btn-primary nav-cta">Get Started</NavLink>
           <button className="mobile-menu-btn" onClick={toggleMenu} aria-label="Toggle menu">
             {isOpen ? <X /> : <Menu />}
           </button>

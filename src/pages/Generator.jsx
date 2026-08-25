@@ -3,32 +3,37 @@ import { useToast } from '../context/ToastContext';
 import { useHistory } from '../context/HistoryContext';
 import FileUpload from '../components/FileUpload';
 import CoverLetterResult from '../components/CoverLetterResult';
-import LoadingSkeleton from '../components/LoadingSkeleton';
 import ApiKeyModal from '../components/ApiKeyModal';
 import { generateCoverLetter } from '../services/gemini';
 import { WRITING_TONES, STORAGE_KEYS, DEFAULT_API_KEY } from '../utils/constants';
 import { getItem, setItem, removeItem } from '../utils/storage';
 import { Helmet } from 'react-helmet-async';
-import { Sparkles, Building2, Briefcase, FileText, MessageSquare, Loader2, RotateCcw, Link as LinkIcon } from 'lucide-react';
+import { 
+  Sparkles, Building2, Briefcase, FileText, MessageSquare, Loader2, 
+  ArrowLeft, ArrowRight, Trash2, CheckCircle2, Link as LinkIcon, Compass, FileType
+} from 'lucide-react';
 import { playButtonSound, playSuccessSound } from '../utils/soundDesign';
 import './Generator.css';
 
 export default function Generator() {
+  const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
     companyName: '',
     hiringPosition: '',
     jobDescription: '',
-    tone: 'professional'
+    tone: 'professional',
+    experienceLevel: 'Mid Level',
+    length: 'standard'
   });
   const [resumeText, setResumeText] = useState('');
   const [resumeFile, setResumeFile] = useState(null);
   const [isGenerating, setIsGenerating] = useState(false);
-  const [result, setResult] = useState('');
+  const [result, setResult] = useState(null);
   const [generationTime, setGenerationTime] = useState(null);
   const [showApiKeyModal, setShowApiKeyModal] = useState(false);
   const [jobUrl, setJobUrl] = useState('');
   const [isScraping, setIsScraping] = useState(false);
-  const [loadingText, setLoadingText] = useState('Generating your cover letter...');
+  const [loadingText, setLoadingText] = useState('Reading your resume...');
 
   const { addToast } = useToast();
   const { addToHistory } = useHistory();
@@ -38,7 +43,7 @@ export default function Generator() {
   useEffect(() => {
     const saved = getItem(STORAGE_KEYS.FORM_DATA);
     if (saved) {
-      setFormData(saved);
+      setFormData(prev => ({ ...prev, ...saved }));
     }
   }, []);
 
@@ -54,8 +59,17 @@ export default function Generator() {
   };
 
   const handleFileSelect = (file, extractedText) => {
+    playButtonSound();
     setResumeFile(file);
     setResumeText(extractedText);
+    addToast('Resume uploaded and read successfully!', 'success');
+  };
+
+  const handleRemoveFile = () => {
+    playButtonSound();
+    setResumeFile(null);
+    setResumeText('');
+    addToast('Resume removed.', 'info');
   };
 
   const clearForm = () => {
@@ -64,12 +78,15 @@ export default function Generator() {
       companyName: '',
       hiringPosition: '',
       jobDescription: '',
-      tone: 'professional'
+      tone: 'professional',
+      experienceLevel: 'Mid Level',
+      length: 'standard'
     });
     setResumeText('');
     setResumeFile(null);
-    setResult('');
+    setResult(null);
     setGenerationTime(null);
+    setCurrentStep(1);
     removeItem(STORAGE_KEYS.FORM_DATA);
     addToast('Form cleared', 'info');
   };
@@ -83,53 +100,56 @@ export default function Generator() {
       const data = await res.json();
       if (data.contents) {
         const text = data.contents.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-        setFormData(prev => ({ ...prev, jobDescription: text.substring(0, 3000) }));
-        addToast('Job description extracted!', 'success');
+        setFormData(prev => ({ ...prev, jobDescription: text.substring(0, 3500) }));
+        addToast('Job description text extracted successfully!', 'success');
         setJobUrl('');
       } else {
-        throw new Error('No content');
+        throw new Error('No content received');
       }
     } catch (err) {
-      addToast('Failed to extract job details. Please paste manually.', 'error');
+      addToast('Failed to scrape URL. Please copy and paste manually.', 'error');
     } finally {
       setIsScraping(false);
     }
   };
 
+  // Sequential AI stages loader
   useEffect(() => {
     let interval;
     if (isGenerating) {
       const phrases = [
-        'Analyzing Job Requirements...',
-        'Cross-referencing Resume Skills...',
-        'Applying Professional Tone...',
-        'Finalizing Document...'
+        'Reading your resume...',
+        'Analyzing the job description...',
+        'Matching relevant experience...',
+        'Writing your application...',
+        'Polishing the final result...'
       ];
       let i = 0;
       setLoadingText(phrases[0]);
       interval = setInterval(() => {
-        i = (i + 1) % phrases.length;
-        setLoadingText(phrases[i]);
-      }, 2500);
+        if (i < phrases.length - 1) {
+          i++;
+          setLoadingText(phrases[i]);
+        }
+      }, 2000);
     }
     return () => clearInterval(interval);
   }, [isGenerating]);
 
   const handleGenerate = async () => {
     if (!resumeText) {
-      addToast('Please upload your resume.', 'error');
+      addToast('Please upload your resume in Step 2.', 'error');
+      setCurrentStep(2);
       return;
     }
-    if (!formData.companyName.trim()) {
-      addToast('Please enter the company name.', 'error');
-      return;
-    }
-    if (!formData.hiringPosition.trim()) {
-      addToast('Please enter the hiring position.', 'error');
+    if (!formData.companyName.trim() || !formData.hiringPosition.trim()) {
+      addToast('Please enter company and position in Step 1.', 'error');
+      setCurrentStep(1);
       return;
     }
     if (!formData.jobDescription.trim()) {
-      addToast('Please enter the job description.', 'error');
+      addToast('Please enter the job description in Step 3.', 'error');
+      setCurrentStep(3);
       return;
     }
 
@@ -141,7 +161,7 @@ export default function Generator() {
 
     setIsGenerating(true);
     playButtonSound();
-    setResult('');
+    setResult(null);
     setGenerationTime(null);
 
     try {
@@ -169,168 +189,290 @@ export default function Generator() {
         date: new Date().toISOString()
       });
 
-      addToast(`Cover letter generated in ${timeElapsed}s!`, 'success');
+      addToast('Cover letter generated!', 'success');
     } catch (error) {
-      addToast(error.message || 'Unable to generate cover letter. Please try again.', 'error');
+      addToast(error.message || 'Unable to generate cover letter.', 'error');
     } finally {
       setIsGenerating(false);
     }
   };
 
-  const handleApiKeySave = (key) => {
-    if (key && key.trim()) {
-      setItem(STORAGE_KEYS.API_KEY, key.trim());
-      setShowApiKeyModal(false);
-      addToast('API key saved!', 'success');
-      setTimeout(() => handleGenerate(), 300);
+  const handleNextStep = () => {
+    playButtonSound();
+    if (currentStep === 1 && (!formData.companyName.trim() || !formData.hiringPosition.trim())) {
+      addToast('Please fill in company name and position.', 'warning');
+      return;
     }
+    if (currentStep === 2 && !resumeText) {
+      addToast('Please upload your resume file.', 'warning');
+      return;
+    }
+    if (currentStep === 3 && !formData.jobDescription.trim()) {
+      addToast('Please paste the job description.', 'warning');
+      return;
+    }
+    setCurrentStep(prev => prev + 1);
   };
 
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !isGenerating) {
-        e.preventDefault();
-        handleGenerate();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [formData, resumeText, isGenerating]);
+  const handlePrevStep = () => {
+    playButtonSound();
+    setCurrentStep(prev => prev - 1);
+  };
 
   return (
     <div className="generator-page">
       <Helmet>
         <title>AI Cover Letter Generator - Letterly AI</title>
-        <meta name="description" content="Generate a customized cover letter in seconds. Upload your resume, paste the job description, and let our AI do the writing." />
-        <link rel="canonical" href="https://letterly-ai.vercel.app/generator" />
+        <meta name="description" content="Generate custom cover letters step-by-step using modern career AI tooling." />
       </Helmet>
-      {isGenerating && (
-        <div className="hyperspace-overlay" aria-hidden="true">
-          <div className="streak streak-1"></div>
-          <div className="streak streak-2"></div>
-          <div className="streak streak-3"></div>
-          <div className="streak streak-4"></div>
-          <div className="streak streak-5"></div>
-        </div>
-      )}
-      <div className="generator-container">
-        <h1 className="page-title">
-          <Sparkles className="title-icon" size={32} />
-          Generate Your Cover Letter
-        </h1>
-        <p className="page-subtitle">Fill in the details below and let AI craft the perfect cover letter for you.</p>
-
-        <div className="form-card">
-          <div className="input-group">
-            <label><Building2 size={16} /> Company Name <span className="required">*</span></label>
-            <input
-              type="text"
-              name="companyName"
-              value={formData.companyName}
-              onChange={handleFormChange}
-              placeholder="e.g. Google"
-              aria-label="Company name"
-            />
-          </div>
-
-          <div className="input-group">
-            <label><Briefcase size={16} /> Hiring Position <span className="required">*</span></label>
-            <input
-              type="text"
-              name="hiringPosition"
-              value={formData.hiringPosition}
-              onChange={handleFormChange}
-              placeholder="e.g. Frontend Engineer"
-              aria-label="Hiring position"
-            />
-          </div>
-
-          <div className="input-group">
-            <label><FileText size={16} /> Resume <span className="required">*</span></label>
-            <FileUpload onFileSelect={handleFileSelect} />
-          </div>
-
-          <div className="input-group">
-            <label><FileText size={16} /> Job Description <span className="required">*</span></label>
-            <div className="url-scraper-row">
-              <input 
-                type="url" 
-                placeholder="Or paste job posting URL to auto-extract..." 
-                value={jobUrl}
-                onChange={(e) => setJobUrl(e.target.value)}
-                disabled={isScraping}
-              />
-              <button 
-                type="button" 
-                className="btn btn-outline" 
-                onClick={handleScrapeUrl}
-                disabled={!jobUrl || isScraping}
-              >
-                {isScraping ? <Loader2 size={16} className="spin" /> : <LinkIcon size={16} />}
-                {isScraping ? 'Extracting...' : 'Extract'}
-              </button>
-            </div>
-            <textarea
-              name="jobDescription"
-              value={formData.jobDescription}
-              onChange={handleFormChange}
-              placeholder="Paste the job requirements here..."
-              aria-label="Job description"
-            />
-          </div>
-
-          <div className="input-group">
-            <label><MessageSquare size={16} /> Writing Tone</label>
-            <select name="tone" value={formData.tone} onChange={handleFormChange} aria-label="Writing tone">
-              {WRITING_TONES.map(t => (
-                <option key={t.value} value={t.value}>{t.label} — {t.description}</option>
-              ))}
-            </select>
-          </div>
-
-          <div className="form-buttons">
-            <button
-              className="btn btn-primary btn-generate"
-              onClick={handleGenerate}
-              disabled={isGenerating}
-              aria-label="Generate cover letter"
-            >
-              {isGenerating ? <Loader2 className="spin" size={20} /> : <Sparkles size={20} />}
-              {isGenerating ? loadingText : 'Generate Cover Letter'}
-            </button>
-            <button className="btn btn-outline btn-clear" onClick={clearForm} aria-label="Clear form">
-              <RotateCcw size={18} />
-            </button>
-          </div>
-          <p className="keyboard-hint">Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to generate</p>
-        </div>
-
-        <div className="result-section">
-          {isGenerating ? (
-            <LoadingSkeleton />
-          ) : result ? (
-            <CoverLetterResult
-              content={result}
-              generationTime={generationTime}
-              onRegenerate={handleGenerate}
-              companyName={formData.companyName}
-              position={formData.hiringPosition}
-            />
-          ) : (
-            <div className="empty-state">
-              <Sparkles size={48} className="empty-icon" />
-              <h3>Your generated cover letter will appear here</h3>
-              <p>Fill out the form above and click Generate to get started</p>
-            </div>
-          )}
-        </div>
-      </div>
 
       <ApiKeyModal
         isOpen={showApiKeyModal}
         onClose={() => setShowApiKeyModal(false)}
-        onSave={handleApiKeySave}
+        onSave={(key) => {
+          setItem(STORAGE_KEYS.API_KEY, key.trim());
+          setShowApiKeyModal(false);
+          addToast('API key saved! Press generate again.', 'success');
+        }}
       />
+
+      {isGenerating && (
+        <div className="workspace-loader-overlay">
+          <div className="loader-box">
+            <Loader2 className="spin loader-spinner" size={36} />
+            <h3>Generating Cover Letter</h3>
+            <p>{loadingText}</p>
+          </div>
+        </div>
+      )}
+
+      <div className="generator-container">
+        <div className="generator-header">
+          <h1>Cover Letter Generator</h1>
+          <p>Create a highly targeted cover letter tailored to your specific role in 5 simple steps.</p>
+        </div>
+
+        {/* 5-Step Generator Stepper */}
+        {!result && (
+          <div className="generator-stepper">
+            {[
+              { num: 1, label: 'Job Info' },
+              { num: 2, label: 'Resume' },
+              { num: 3, label: 'Job Description' },
+              { num: 4, label: 'Preferences' },
+              { num: 5, label: 'Generate' }
+            ].map(s => (
+              <div 
+                key={s.num} 
+                className={`gen-step-bubble ${currentStep === s.num ? 'active' : ''} ${currentStep > s.num ? 'completed' : ''}`}
+                onClick={() => {
+                  if (currentStep > s.num) {
+                    playButtonSound();
+                    setCurrentStep(s.num);
+                  }
+                }}
+              >
+                <div className="gen-step-number">{currentStep > s.num ? '✓' : s.num}</div>
+                <span className="gen-step-label">{s.label}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Render Results Panel directly if generated */}
+        {result ? (
+          <div className="generator-results-wrapper fade-in">
+            <div className="results-actions-top">
+              <button className="btn btn-outline btn-sm" onClick={clearForm}>
+                <RotateCcw size={14} style={{ marginRight: '6px' }} /> Start New Letter
+              </button>
+            </div>
+            <CoverLetterResult 
+              result={result} 
+              companyName={formData.companyName} 
+              hiringPosition={formData.hiringPosition}
+              generationTime={generationTime} 
+            />
+          </div>
+        ) : (
+          <div className="generator-form-card fade-in">
+            {/* STEP 1: JOB INFORMATION */}
+            {currentStep === 1 && (
+              <div className="step-content">
+                <h2>Step 1: Enter Company & Role</h2>
+                <p className="step-desc">Tell us where you are applying so we can personalize the headers.</p>
+                
+                <div className="input-group">
+                  <label><Building2 size={16} /> Company Name *</label>
+                  <input 
+                    type="text" 
+                    name="companyName"
+                    value={formData.companyName}
+                    onChange={handleFormChange}
+                    placeholder="e.g. Stripe"
+                  />
+                </div>
+
+                <div className="input-group">
+                  <label><Briefcase size={16} /> Target Position *</label>
+                  <input 
+                    type="text" 
+                    name="hiringPosition"
+                    value={formData.hiringPosition}
+                    onChange={handleFormChange}
+                    placeholder="e.g. Frontend Engineer"
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* STEP 2: RESUME UPLOAD */}
+            {currentStep === 2 && (
+              <div className="step-content">
+                <h2>Step 2: Upload Your Resume</h2>
+                <p className="step-desc">Upload your PDF or Word resume. We will extract details locally.</p>
+
+                {resumeFile ? (
+                  <div className="uploaded-file-details">
+                    <div className="file-info-row">
+                      <div className="file-icon-box"><FileType size={24} /></div>
+                      <div className="file-text-meta">
+                        <strong>{resumeFile.name}</strong>
+                        <span>{(resumeFile.size / 1024).toFixed(1)} KB • {resumeFile.type || 'Plain Text'}</span>
+                      </div>
+                      <div className="success-badge"><CheckCircle2 size={14} /> Uploaded</div>
+                    </div>
+                    <button className="btn btn-outline btn-sm text-danger mt-2" onClick={handleRemoveFile}>
+                      <Trash2 size={14} /> Remove File
+                    </button>
+                  </div>
+                ) : (
+                  <FileUpload onFileSelect={handleFileSelect} />
+                )}
+              </div>
+            )}
+
+            {/* STEP 3: JOB DESCRIPTION */}
+            {currentStep === 3 && (
+              <div className="step-content">
+                <h2>Step 3: Paste the Job Description</h2>
+                <p className="step-desc">Paste the job posting requirements or auto-extract it via URL.</p>
+
+                <div className="input-group">
+                  <label><LinkIcon size={14} /> Job Posting URL (Optional)</label>
+                  <div className="url-scraper-row">
+                    <input 
+                      type="url" 
+                      placeholder="Paste URL to auto-extract text..." 
+                      value={jobUrl}
+                      onChange={(e) => setJobUrl(e.target.value)}
+                      disabled={isScraping}
+                    />
+                    <button 
+                      type="button" 
+                      className="btn btn-outline" 
+                      onClick={handleScrapeUrl}
+                      disabled={!jobUrl || isScraping}
+                    >
+                      {isScraping ? <Loader2 size={16} className="spin" /> : 'Scrape'}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="input-group">
+                  <label>Job Description *</label>
+                  <textarea 
+                    value={formData.jobDescription}
+                    onChange={handleFormChange}
+                    name="jobDescription"
+                    placeholder="Paste the job requirements description here..."
+                    style={{ height: '220px' }}
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* STEP 4: PREFERENCES */}
+            {currentStep === 4 && (
+              <div className="step-content">
+                <h2>Step 4: Writing Preferences</h2>
+                <p className="step-desc">Fine-tune the tone and constraints for your cover letter.</p>
+
+                <div className="input-group">
+                  <label><MessageSquare size={16} /> Writing Tone</label>
+                  <select name="tone" value={formData.tone} onChange={handleFormChange}>
+                    {WRITING_TONES.map(t => (
+                      <option key={t.value} value={t.value}>{t.label} — {t.description}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="form-double-col mt-4">
+                  <div className="input-group">
+                    <label>Experience Level</label>
+                    <select name="experienceLevel" value={formData.experienceLevel} onChange={handleFormChange}>
+                      <option value="Entry Level">Entry Level (0-2 years)</option>
+                      <option value="Mid Level">Mid Level (3-5 years)</option>
+                      <option value="Senior Level">Senior Level (6+ years)</option>
+                      <option value="Executive">Executive</option>
+                    </select>
+                  </div>
+
+                  <div className="input-group">
+                    <label>Length</label>
+                    <select name="length" value={formData.length} onChange={handleFormChange}>
+                      <option value="short">Short (~150 words)</option>
+                      <option value="standard">Standard (~300 words)</option>
+                      <option value="long">Long (~450+ words)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* STEP 5: REVIEW & GENERATE */}
+            {currentStep === 5 && (
+              <div className="step-content">
+                <h2>Step 5: Review & Generate</h2>
+                <p className="step-desc">Verify your setup and trigger the AI generation.</p>
+
+                <div className="summary-banner">
+                  <h3>Configuration Summary</h3>
+                  <p><strong>Company:</strong> {formData.companyName || 'Not Set'}</p>
+                  <p><strong>Position:</strong> {formData.hiringPosition || 'Not Set'}</p>
+                  <p><strong>Resume:</strong> {resumeFile ? resumeFile.name : 'No file uploaded'}</p>
+                  <p><strong>Tone:</strong> {formData.tone}</p>
+                  <p><strong>Experience Level:</strong> {formData.experienceLevel}</p>
+                  <p><strong>Length:</strong> {formData.length}</p>
+                </div>
+              </div>
+            )}
+
+            {/* Navigation footer buttons */}
+            <div className="generator-footer-ctas">
+              {currentStep > 1 ? (
+                <button className="btn btn-outline" onClick={handlePrevStep}>
+                  <ArrowLeft size={16} /> Back
+                </button>
+              ) : (
+                <button className="btn btn-outline" onClick={clearForm}>
+                  Reset
+                </button>
+              )}
+
+              {currentStep < 5 ? (
+                <button className="btn btn-primary" onClick={handleNextStep}>
+                  Next Step <ArrowRight size={16} />
+                </button>
+              ) : (
+                <button className="btn btn-primary" onClick={handleGenerate}>
+                  Generate Cover Letter <Sparkles size={16} />
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
