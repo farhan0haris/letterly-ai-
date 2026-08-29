@@ -1,5 +1,5 @@
 :root {
-  --navbar-height: 64px;
+  --navbar-height: 56px;
 }
 
 .navbar {
@@ -7,8 +7,8 @@
   top: 0;
   z-index: 1000;
   background: var(--color-nav-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--color-border);
   height: var(--navbar-height);
   display: flex;
@@ -27,24 +27,16 @@
 }
 
 .navbar-logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   font-weight: 700;
-  font-size: var(--fs-lg);
+  font-size: var(--fs-base);
   color: var(--color-text);
   text-decoration: none;
-}
-
-.logo-icon {
-  color: var(--color-primary);
-  width: 20px;
-  height: 20px;
+  letter-spacing: -0.02em;
 }
 
 .navbar-links {
   display: flex;
-  gap: 28px;
+  gap: 32px;
   align-items: center;
 }
 
@@ -53,9 +45,8 @@
   text-decoration: none;
   font-size: var(--fs-sm);
   font-weight: 500;
-  transition: color 0.2s ease-out;
-  position: relative;
-  padding: 8px 0;
+  transition: color 0.15s ease-out;
+  padding: 6px 0;
 }
 
 .nav-link:hover {
@@ -65,18 +56,18 @@
 .nav-link.active {
   color: var(--color-text);
   font-weight: 600;
+  position: relative;
 }
 
 .nav-link.active::after {
   content: '';
   position: absolute;
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 16px;
+  left: 0;
+  right: 0;
   height: 2px;
-  border-radius: 1px;
-  background-color: var(--color-primary);
+  background-color: var(--color-accent);
+  border-radius: var(--radius-xs);
 }
 
 .navbar-actions {
@@ -85,25 +76,25 @@
   gap: 12px;
 }
 
+/* Desktop CTA */
+.navbar-cta {
+  padding: 7px 16px;
+  font-size: var(--fs-xs);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
 .mobile-menu-btn {
   display: none;
   background: transparent;
   border: none;
   color: var(--color-text);
   cursor: pointer;
-  padding: 8px;
-  border-radius: var(--radius-sm);
-  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  padding: 6px;
+  border-radius: var(--radius-xs);
 }
 
-.mobile-menu-btn:hover {
-  background: var(--color-bg-secondary);
-}
-
-.mobile-menu-btn:active {
-  transform: scale(0.92);
-}
-
+/* Mobile responsive layout */
 @media (max-width: 768px) {
   .mobile-menu-btn {
     display: flex;
@@ -118,10 +109,10 @@
     width: 100%;
     background: var(--color-card);
     flex-direction: column;
-    padding: 20px 24px;
-    gap: 20px;
+    padding: 16px 24px 80px; /* added bottom padding to fit CTA */
+    gap: 4px;
     border-bottom: 1px solid var(--color-border);
-    transform: translateY(-150%);
+    transform: translateY(-120%);
     opacity: 0;
     transition: transform 0.2s ease-out, opacity 0.2s ease-out;
     z-index: -1;
@@ -133,52 +124,34 @@
     opacity: 1;
     z-index: 999;
   }
-}
 
-/* Easter Egg */
-.navbar-easter-egg {
-  position: absolute;
-  top: 50%;
-  left: -50px;
-  transform: translateY(-50%);
-  width: 32px;
-  height: 32px;
-  color: var(--color-text);
-  z-index: 1000;
-  pointer-events: none;
-  animation: flyAcross 3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-@keyframes flyAcross {
-  0% { transform: translate(0, -50%) rotate(90deg) scale(0.5); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translate(110vw, -50%) rotate(90deg) scale(0.5); opacity: 0; }
-}
-
-.mobile-cta {
-  display: none;
-}
-
-.nav-cta {
-  padding: 8px 16px;
-  font-size: var(--fs-xs);
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  display: inline-flex;
-}
-
-@media (max-width: 768px) {
-  .nav-cta {
-    display: none;
+  .navbar-links .nav-link {
+    width: 100%;
+    padding: 10px 0;
   }
-  .mobile-cta {
-    display: inline-flex;
+
+  /* Reposition single CTA inside mobile drawer using sibling transition */
+  .navbar-cta {
+    position: absolute;
+    top: 175px;
+    left: 24px;
+    right: 24px;
+    width: calc(100% - 48px);
+    display: flex;
     justify-content: center;
     align-items: center;
-    width: 100%;
-    margin-top: 8px;
     padding: 10px;
     font-size: var(--fs-sm);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+  }
+
+  .navbar-links.open ~ .navbar-actions .navbar-cta {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
   }
 }
