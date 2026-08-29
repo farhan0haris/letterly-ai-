@@ -1,44 +1,43 @@
-# ⚡ Letterly AI — ATS Cover Letter Generator
+# ⚡ Letterly AI — AI Cover Letter Generator
 
-Generate ATS-friendly, personalized cover letters in seconds using Groq AI.
+Write better cover letters, faster. Generate personalized, role-tailored cover letters in seconds using Groq AI.
 
-![Design](https://img.shields.io/badge/Design-Premium%20UI%2FUX-000000?style=for-the-badge&logoColor=white)
-![Privacy First](https://img.shields.io/badge/Security-Privacy%20First%20100%25-10B981?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-38BDF8?style=for-the-badge)
+![Design](https://img.shields.io/badge/Design-Apple%20%2B%20Claude%20Inspired-000000?style=for-the-badge&logoColor=white)
+![Security](https://img.shields.io/badge/Security-100%25%20Client--Side-10B981?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-0071E3?style=for-the-badge)
 
 ---
 
 ## ✨ Features
 
-- **AI-Powered Generation**: Leverages Groq AI (Llama 3.3 70B) to analyze your resume and tailor a cover letter to any job description.
-- **Premium Design System**: A handcrafted, elegant UI featuring soft shadows, precise spacing, and smooth micro-interactions.
-- **Subtle Star Wars Theming**: Includes hidden, premium easter eggs inspired by the Star Wars universe for observant users to discover.
-- **ATS Optimized**: Tailored keyword matching and formatting built to pass Applicant Tracking Systems.
-- **Custom Writing Tones**: Choose between Professional, Formal, Friendly, Confident, or Concise.
-- **Export & Edit**: Real-time inline editing, 1-click clipboard copy, and professional PDF export.
-- **Local Cover Letter History**: Search, preview, and manage all your past cover letters offline in your browser.
+- **AI-Powered Generation**: Leverages Groq AI (Llama 3.3 70B) to analyze your resume and draft a tailored cover letter for any job description.
+- **Multiple Writing Tones**: Choose between Professional, Formal, Friendly, Confident, Concise, or Persuasive tones.
+- **Local Resume Parsing**: Upload PDF, DOCX, or TXT resumes directly to extract your profile and skills safely in your browser.
+- **Formatted PDF Export**: Download your final cover letter as a clean, professionally formatted PDF or Word document.
+- **Copy & Edit**: Edit content directly in the browser or copy to your clipboard with one click.
+- **Local Application History**: Saved applications stay cached offline in your browser's local storage for easy retrieval.
+- **Light & Dark Mode**: Refined theme system inspired by modern editorial software aesthetics.
 
 ---
 
-## 🔒 Security & Privacy Architecture
+## 🔒 Privacy & Security Model
 
-Letterly AI is designed with strict **privacy-first** principles:
+Letterly AI is engineered with strict **client-side privacy** principles:
 
-- **100% Client-Side Processing**: Your resume text, job descriptions, and generated cover letters never leave your browser. No middleman backend server exists.
-- **Zero Data Collection**: No user tracking, analytics, or remote database logging.
-- **Safe Document Extraction**: PDF, DOCX, and TXT files are parsed locally inside the browser memory.
+- **100% Client-Side**: All file parsing, form data, and generated letters stay stored exclusively inside your browser's `localStorage`.
+- **Zero Backend Databases**: No server-side databases, accounts, or analytics tracking your personal information.
+- **Direct API Connection**: When using your own Groq API key, requests are sent directly to Groq's endpoints without third-party logging.
 
 ---
 
 ## 🔑 Groq API Keys
 
-Letterly AI is built on top of [Groq](https://console.groq.com/keys) to leverage the blazingly fast Llama 3.3 70B model.
+Letterly AI includes a shared fallback API key out of the box so you can start generating immediately.
 
-The application comes with a built-in API key so you can start generating instantly out of the box. However, if you are a heavy user or wish to deploy this yourself, you can easily use your own Groq API key:
-
-1. Click the **API Key** button (or ⚙️ settings icon) in the navigation bar.
-2. Paste your personal Groq API key into the secure modal.
-3. Your key is stored securely in your browser's `localStorage` and is never sent anywhere except directly to Groq's API.
+To use your own API key for unlimited speed and rate limits:
+1. Open **Settings** or click the **API Key** button.
+2. Paste your personal Groq API key (available at [console.groq.com](https://console.groq.com/keys)).
+3. Your key is stored securely in your local browser storage.
 
 ---
 
@@ -55,7 +54,7 @@ The application comes with a built-in API key so you can start generating instan
    npm install
    ```
 
-3. **Run Local Development Server**:
+3. **Start Local Dev Server**:
    ```bash
    npm run dev
    ```
@@ -65,8 +64,8 @@ The application comes with a built-in API key so you can start generating instan
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: React 19, Vite 8, React Router v7
-- **Styling**: Vanilla CSS (Custom Design System, Zero Frameworks)
+- **Framework**: React 19, Vite 8, React Router v7
+- **Styling**: Vanilla CSS (Custom Design System, Zero CSS Frameworks)
 - **AI Engine**: Groq API — Llama 3.3 70B Versatile
 - **Document Parsing**: `pdfjs-dist`, `mammoth`
 - **PDF Export**: `jspdf`
@@ -79,10 +78,11 @@ The application comes with a built-in API key so you can start generating instan
 Created by **Farhan Haris**.
 
 - **Email**: [farhanharis100@gmail.com](mailto:farhanharis100@gmail.com)
+- **GitHub**: [github.com/farhan0haris](https://github.com/farhan0haris)
 - **Instagram**: [@_farhan.haris](https://instagram.com/_farhan.haris)
 
 ---
 
 ## 📄 License
 
-Distributed under the MIT License. Feel free to use and modify!
+Distributed under the MIT License. Feel free to use and adapt!
