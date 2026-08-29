@@ -15,36 +15,42 @@ export const useTheme = () => {
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
     const savedTheme = getItem(STORAGE_KEYS.THEME);
-    if (savedTheme) {
-      return savedTheme;
-    }
-    const systemPreference = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    return systemPreference ? 'dark' : 'light';
+    return savedTheme || 'system';
   });
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    setItem(STORAGE_KEYS.THEME, theme);
-  }, [theme]);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = (e) => {
-      const savedTheme = getItem(STORAGE_KEYS.THEME);
-      if (!savedTheme) {
-        setTheme(e.matches ? 'dark' : 'light');
+    const applyTheme = () => {
+      if (theme === 'system') {
+        const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', theme);
       }
     };
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
+
+    applyTheme();
+    setItem(STORAGE_KEYS.THEME, theme);
+
+    if (theme === 'system') {
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      const handleChange = () => applyTheme();
+      mediaQuery.addEventListener('change', handleChange);
+      return () => mediaQuery.removeEventListener('change', handleChange);
+    }
+  }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((prevTheme) => (prevTheme === 'light' ? 'dark' : 'light'));
+    setTheme((prevTheme) => {
+      if (prevTheme === 'system') {
+        const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        return isDark ? 'light' : 'dark';
+      }
+      return prevTheme === 'light' ? 'dark' : 'light';
+    });
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

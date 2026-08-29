@@ -12,7 +12,7 @@ const ThemeToggle = () => {
       onClick={toggleTheme}
       aria-label="Switch to dark/light mode"
     >
-      {theme === 'dark' ? <Sun className="icon sun-icon" /> : <Moon className="icon moon-icon" />}
+      {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
     </button>
   );
 };

@@ -1,0 +1,122 @@
+/* Settings.css */
+
+.settings-page {
+  padding: 40px 0 80px;
+  min-height: calc(100vh - var(--navbar-height));
+}
+.settings-container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.settings-section {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.settings-section:last-child {
+  border-bottom: none;
+}
+.settings-heading {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.settings-desc {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.settings-desc a {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.settings-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+/* Theme options */
+.theme-options {
+  display: flex;
+  gap: 8px;
+}
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: var(--color-card);
+  cursor: pointer;
+  transition: all 0.15s ease-out;
+}
+.theme-option:hover {
+  border-color: var(--color-text-muted);
+}
+.theme-option.active {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+  background: var(--color-primary-light);
+}
+
+/* Confirm clear */
+.confirm-clear {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+.confirm-clear span {
+  display: block;
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+.confirm-btns {
+  display: flex;
+  gap: 8px;
+}
+
+/* About info */
+.about-info-grid {
+  margin-bottom: 16px;
+}
+.about-info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--fs-sm);
+}
+.about-info-row:last-child { border-bottom: none; }
+.about-info-row span:first-child {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+.about-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.about-links a {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+.about-links a:hover {
+  color: var(--color-accent);
+}

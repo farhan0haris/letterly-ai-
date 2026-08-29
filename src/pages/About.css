@@ -12,6 +12,27 @@
   padding: 0 24px;
 }
 
+.about-header-block {
+  margin-bottom: 48px;
+  text-align: left;
+}
+
+.about-main-title {
+  font-size: var(--fs-4xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-bottom: 16px;
+  line-height: 1.25;
+}
+
+.about-lead-desc {
+  font-size: var(--fs-lg);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  max-width: 70ch;
+}
+
 .about-section {
   margin-bottom: 56px;
 }
@@ -35,8 +56,16 @@
   background-color: var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
-  padding: 28px 32px;
-  box-shadow: var(--shadow-sm);
+  padding: 32px;
+  box-shadow: var(--shadow-3d);
+}
+
+.about-3d-pipeline-section {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-3d);
 }
 
 .about-description {

@@ -345,10 +345,25 @@ export default function Workspace() {
             <p className="subtitle">Upload your resume to extract skills, certifications, and experience. You can edit the results below.</p>
 
             <div className="resume-source-row">
-              <div className="upload-side">
-                <label className="section-subtitle-label">Upload New Resume</label>
-                <FileUpload onFileSelect={handleResumeFileSelect} />
-              </div>
+              {resumeText ? (
+                <div className="resume-loaded-tile">
+                  <div className="loaded-info">
+                    <FileText size={24} style={{ color: 'var(--color-accent)' }} />
+                    <div>
+                      <strong>Resume Loaded</strong>
+                      <p>{resumeProfile.name || 'Extracted Profile'}</p>
+                    </div>
+                  </div>
+                  <button className="btn btn-outline btn-sm text-danger" onClick={() => { playButtonSound(); setResumeText(''); setResumeProfile({ name: '', skills: [], education: [], experience: [], projects: [], certifications: [] }); }}>
+                    Remove
+                  </button>
+                </div>
+              ) : (
+                <div className="upload-side">
+                  <label className="section-subtitle-label">Upload New Resume</label>
+                  <FileUpload onFileSelect={handleResumeFileSelect} />
+                </div>
+              )}
 
               {savedResumes.length > 0 && (
                 <div className="saved-resumes-side">

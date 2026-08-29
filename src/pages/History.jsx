@@ -199,9 +199,9 @@ export default function History() {
         ) : (
           <div className="history-empty-state">
             <FileText size={48} className="empty-icon" />
-            <h2>No applications yet</h2>
-            <p>Create your first tailored application and it will appear here.</p>
-            <Link to="/generator" className="btn btn-primary mt-4">Create Application</Link>
+            <h2>No applications yet.</h2>
+            <p>Your generated applications will appear here.</p>
+            <Link to="/workspace" className="btn btn-primary mt-4">Get Started</Link>
           </div>
         )}
       </div>

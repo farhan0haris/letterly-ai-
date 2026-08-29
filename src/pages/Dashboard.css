@@ -53,6 +53,13 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  transition: transform 0.15s ease-out, border-color 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-text-muted);
+  box-shadow: var(--shadow-md);
 }
 
 .stat-label {
@@ -208,8 +215,8 @@
 
 .col-gray .dot { background-color: var(--color-text-muted); }
 .col-blue .dot { background-color: var(--color-accent); }
-.col-orange .dot { background-color: var(--color-warning); }
-.col-purple .dot { background-color: #8b5cf6; }
+.col-orange .dot { background-color: var(--color-accent-hover); }
+.col-purple .dot { background-color: var(--color-accent); }
 .col-green .dot { background-color: var(--color-success); }
 .col-red .dot { background-color: var(--color-error); }
 
@@ -402,9 +409,9 @@
 }
 
 .status-draft { background-color: var(--color-bg-secondary); color: var(--color-text-muted); }
-.status-applied { background-color: rgba(37, 99, 235, 0.1); color: var(--color-accent); }
-.status-assessment { background-color: rgba(245, 158, 11, 0.1); color: var(--color-warning); }
-.status-interview { background-color: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
+.status-applied { background-color: rgba(247, 197, 159, 0.15); color: var(--color-accent-hover); }
+.status-assessment { background-color: rgba(199, 204, 221, 0.15); color: var(--color-text-muted); }
+.status-interview { background-color: rgba(247, 197, 159, 0.2); color: var(--color-accent-hover); }
 .status-offer { background-color: rgba(16, 185, 129, 0.1); color: var(--color-success); }
 .status-rejected { background-color: rgba(239, 68, 68, 0.1); color: var(--color-error); }
 

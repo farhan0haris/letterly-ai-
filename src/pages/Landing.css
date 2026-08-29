@@ -1,4 +1,4 @@
-/* Landing.css */
+/* Landing.css — 3D Product Website Styling */
 
 .landing-page {
   background: var(--color-bg);
@@ -6,17 +6,26 @@
 
 /* ═══ HERO ═══ */
 .hero {
-  padding: 80px 0;
+  padding: 80px 0 60px;
   border-bottom: 1px solid var(--color-border);
-  text-align: center;
+  position: relative;
+  overflow: hidden;
 }
-.hero-centered {
-  max-width: 800px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
   align-items: center;
 }
+
+.hero-text-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -25,32 +34,43 @@
   color: var(--color-accent-hover);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   padding: 6px 16px;
-  background: rgba(247, 197, 159, 0.1);
-  border: 1px solid rgba(247, 197, 159, 0.25);
-  border-radius: var(--radius-xl);
+  background: rgba(217, 119, 6, 0.1);
+  border: 1px solid rgba(217, 119, 6, 0.22);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.12);
 }
+
+[data-theme='dark'] .hero-eyebrow {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.3);
+  color: var(--color-accent);
+}
+
 .hero-title {
   font-size: var(--fs-6xl);
-  font-weight: 700;
-  line-height: 1.1;
+  font-weight: 800;
+  line-height: 1.08;
   letter-spacing: -0.03em;
   color: var(--color-text);
   margin-bottom: 20px;
 }
+
 .hero-subtitle {
   font-size: var(--fs-lg);
   color: var(--color-text-muted);
   line-height: 1.5;
-  max-width: 580px;
+  max-width: 520px;
   margin-bottom: 32px;
 }
+
 .hero-actions {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   margin-bottom: 36px;
 }
+
 .hero-trust {
   display: flex;
   align-items: center;
@@ -58,12 +78,58 @@
   font-size: var(--fs-xs);
   color: var(--color-text-muted);
   font-weight: 600;
-  margin-bottom: 56px;
 }
+
 .trust-sep {
   width: 1px;
   height: 12px;
   background: var(--color-border);
+}
+
+/* 3D Viewport Column */
+.hero-3d-col {
+  width: 100%;
+  height: 480px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-3d-viewport {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Fallback static document stack preview */
+.hero-3d-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.fallback-doc {
+  width: 240px;
+  height: 330px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-3d);
+  position: absolute;
+}
+
+.fallback-doc-1 {
+  transform: rotate(-6deg) translate(-20px, 10px);
+  background: #EBEBEF;
+}
+
+.fallback-doc-2 {
+  transform: rotate(4deg) translate(20px, -10px);
+  border-top: 4px solid var(--color-accent);
 }
 
 /* Restrained Product Interface Mockup */
@@ -368,19 +434,36 @@
   flex-shrink: 0;
 }
 
-/* Mockup panels */
+/* Mockup panels & 3D cards */
 .mockup-panel {
   background: var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 20px;
-  box-shadow: var(--shadow-md);
+  padding: 24px;
+  box-shadow: var(--shadow-3d);
+  transform: perspective(1000px) rotateX(1.5deg) rotateY(-2deg);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.mockup-row {
+.mockup-panel:hover {
+  transform: perspective(1000px) translateY(-6px) rotateX(0deg) rotateY(0deg);
+  box-shadow: var(--shadow-lg);
+}
+
+.ats-comparison {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-3d);
   display: flex;
+  gap: 28px;
   align-items: center;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--color-border);
+  transform: perspective(1000px) rotateX(1.5deg) rotateY(2deg);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ats-comparison:hover {
+  transform: perspective(1000px) translateY(-6px) rotateX(0deg) rotateY(0deg);
+  box-shadow: var(--shadow-lg);
 }
 .mockup-row:last-child { border-bottom: none; }
 .mockup-label {
