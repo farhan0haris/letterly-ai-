@@ -2,7 +2,7 @@
 
 Write better cover letters, faster. Generate personalized, role-tailored cover letters in seconds using Groq AI.
 
-![Design](https://img.shields.io/badge/Design-Apple%20%2B%20Claude%20Inspired-000000?style=for-the-badge&logoColor=white)
+![Design](https://img.shields.io/badge/Design-Clean%20%26%20Minimal-000000?style=for-the-badge&logoColor=white)
 ![Security](https://img.shields.io/badge/Security-100%25%20Client--Side-10B981?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-0071E3?style=for-the-badge)
 
@@ -16,7 +16,7 @@ Write better cover letters, faster. Generate personalized, role-tailored cover l
 - **Formatted PDF Export**: Download your final cover letter as a clean, professionally formatted PDF or Word document.
 - **Copy & Edit**: Edit content directly in the browser or copy to your clipboard with one click.
 - **Local Application History**: Saved applications stay cached offline in your browser's local storage for easy retrieval.
-- **Light & Dark Mode**: Refined theme system inspired by modern editorial software aesthetics.
+- **Light & Dark Mode**: Refined theme system built for high readability.
 
 ---
 
@@ -36,7 +36,7 @@ Letterly AI includes a shared fallback API key out of the box so you can start g
 
 To use your own API key for unlimited speed and rate limits:
 1. Open **Settings** or click the **API Key** button.
-2. Paste your personal Groq API key (available at [console.groq.com](https://console.groq.com/keys)).
+2. Paste your personal Groq API key (available at [consolegroq.com](https://console.groq.com/keys)).
 3. Your key is stored securely in your local browser storage.
 
 ---
