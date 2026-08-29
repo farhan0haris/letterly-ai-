@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, FileText } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import './Navbar.css';
 
@@ -13,12 +13,14 @@ const Navbar = () => {
     <nav className="navbar">
       <div className="navbar-container">
         <Link to="/" className="navbar-logo" onClick={closeMenu}>
-          Letterly AI
+          <FileText size={20} className="navbar-logo-icon" />
+          <span>Letterly AI</span>
         </Link>
 
         <div className={`navbar-links ${isOpen ? 'open' : ''}`}>
           <NavLink to="/" className="nav-link" onClick={closeMenu} end>Home</NavLink>
-          <a href="/#how-it-works" className="nav-link" onClick={closeMenu}>Features</a>
+          <NavLink to="/workspace" className="nav-link" onClick={closeMenu}>Generator</NavLink>
+          <NavLink to="/history" className="nav-link" onClick={closeMenu}>History</NavLink>
           <NavLink to="/about" className="nav-link" onClick={closeMenu}>About</NavLink>
         </div>
 

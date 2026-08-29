@@ -11,7 +11,7 @@ const Footer = () => {
           <div className="footer-brand">
             <span className="footer-logo">Letterly AI</span>
             <p className="footer-tagline">
-              AI-powered workspace for smarter job applications.
+              Generate personalized, ATS-aware cover letters in seconds with AI.
             </p>
           </div>
 
@@ -19,8 +19,7 @@ const Footer = () => {
           <div className="footer-col">
             <h3 className="footer-col-title">Product</h3>
             <Link to="/">Home</Link>
-            <a href="/#how-it-works">How It Works</a>
-            <Link to="/workspace">Workspace</Link>
+            <Link to="/workspace">Generator</Link>
             <Link to="/history">History</Link>
           </div>
 
@@ -33,8 +32,8 @@ const Footer = () => {
           {/* Legal */}
           <div className="footer-col">
             <h3 className="footer-col-title">Legal</h3>
-            <Link to="/privacy">Privacy</Link>
-            <Link to="/terms">Terms</Link>
+            <Link to="/privacy">Privacy Policy</Link>
+            <Link to="/terms">Terms of Service</Link>
             <Link to="/settings">Settings</Link>
           </div>
 
@@ -48,7 +47,7 @@ const Footer = () => {
 
         <div className="footer-bottom">
           <span className="footer-copy">
-            &copy; {new Date().getFullYear()} Letterly AI.
+            &copy; {new Date().getFullYear()} Letterly AI. All rights reserved.
           </span>
         </div>
       </div>

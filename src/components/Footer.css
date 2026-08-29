@@ -3,15 +3,15 @@
 .footer {
   background: var(--color-bg);
   border-top: 1px solid var(--color-border);
-  padding: 64px 24px 32px;
+  padding: 48px 0 24px;
   font-family: var(--font-family);
   transition: background-color var(--transition), border-color var(--transition);
 }
 
 .footer-inner {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 32px;
   width: 100%;
 }
 
@@ -19,13 +19,13 @@
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
   gap: 32px;
-  margin-bottom: 48px;
+  margin-bottom: 36px;
 }
 
 .footer-brand {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .footer-logo {
@@ -39,13 +39,13 @@
   font-size: var(--fs-sm);
   color: var(--color-text-muted);
   line-height: 1.5;
-  max-width: 240px;
+  max-width: 260px;
 }
 
 .footer-col {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .footer-col-title {
@@ -54,7 +54,7 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--color-text);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .footer-col a {
@@ -71,8 +71,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px solid var(--color-border);
-  padding-top: 24px;
+  border-top: 1px solid var(--color-divider);
+  padding-top: 20px;
 }
 
 .footer-copy {
@@ -80,50 +80,46 @@
   color: var(--color-text-muted);
 }
 
-.footer-socials {
-  display: flex;
-  gap: 16px;
-}
-
-.social-icon {
-  color: var(--color-text-muted);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: color var(--transition);
-}
-
-.social-icon:hover {
-  color: var(--color-text);
+@media (max-width: 1024px) {
+  .footer-inner {
+    padding: 0 24px;
+  }
 }
 
 @media (max-width: 768px) {
   .footer {
-    padding: 48px 24px 32px;
+    padding: 36px 0 24px;
+  }
+
+  .footer-inner {
+    padding: 0 16px;
   }
   
   .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
   }
 
   .footer-brand {
-    text-align: center;
-    align-items: center;
+    grid-column: span 2;
   }
 
   .footer-tagline {
     max-width: 100%;
   }
 
-  .footer-col {
-    text-align: center;
-    align-items: center;
-  }
-
   .footer-bottom {
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
     text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-brand {
+    grid-column: span 1;
   }
 }
