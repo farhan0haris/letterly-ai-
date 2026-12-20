@@ -24,7 +24,7 @@ export default function Landing() {
     <div className="landing-page editorial-home">
       <Helmet><title>Letterly AI — Make your next move.</title><meta name="description" content="A thoughtful job application workspace: resume intelligence, role matching, tailored documents and application tracking." /></Helmet>
       <section className="folio-hero container">
-        <div className="folio-meta"><span>LETTERLY® / CAREER INSTRUMENTS</span><span>01—06 / DOCUMENT SYSTEM</span></div>
+        <div className="folio-meta"><span>LETTERLY / CAREER INSTRUMENTS</span><span>01—06 / DOCUMENT SYSTEM</span></div>
         <div className="folio-headline"><h1>MAKE<br/><span>YOUR</span> MOVE<span className="folio-period">.</span></h1><div className="folio-side"><p>THE APPLICATION<br/>IS YOUR OPENING LINE.</p><p>Build a complete, considered job application from the experience you already have.</p><Link to="/workspace" className="btn btn-primary">Enter the workspace <ArrowUpRight size={20}/></Link></div></div>
         <div className="folio-desk">
           <div className="folio-desk-index"><span>APPLICATION OBJECTS</span><strong>06</strong><p>One opportunity.<br/>Six documents.</p><span>ILLUSTRATIVE PREVIEW / 001</span></div>

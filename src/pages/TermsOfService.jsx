@@ -1,18 +1,19 @@
+import FolioArtifact from '../components/FolioArtifact';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import './About.css';
 
 export default function TermsOfService() {
   return (
-    <div className="about-page">
+    <div className="about-page folio-legal-page">
       <Helmet>
         <title>Terms & Conditions — Letterly AI</title>
         <meta name="description" content="Terms and conditions for using Letterly AI's cover letter generation tools." />
       </Helmet>
 
       <div className="about-container">
-        <h1 className="page-title">Terms & Conditions</h1>
-        <p className="page-subtitle">Last updated: August 2026</p>
+        <header className="folio-route-header"><div><span className="editorial-kicker">07 / SERVICE TERMS</span><h1 className="page-title">Terms & Conditions</h1>
+        <p className="page-subtitle">Last updated: August 2026</p></div><FolioArtifact variant="legal"/></header>
 
         <div className="legal-content">
           <section className="legal-section">

@@ -23,6 +23,7 @@ const Navbar = () => {
           <NavLink to="/dashboard" className="nav-link" onClick={closeMenu}>Tracker</NavLink>
           <NavLink to="/history" className="nav-link" onClick={closeMenu}>History</NavLink>
           <NavLink to="/about" className="nav-link" onClick={closeMenu}>About</NavLink>
+          <NavLink to="/settings" className="nav-link" onClick={closeMenu}>Settings</NavLink>
         </div>
 
         <div className="navbar-actions">

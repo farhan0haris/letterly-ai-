@@ -1,3 +1,4 @@
+import FolioArtifact from '../components/FolioArtifact';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Sparkles, Shield, Cpu, Code, User } from 'lucide-react';
@@ -13,11 +14,11 @@ export default function About() {
 
       <div className="about-container">
         {/* Header */}
-        <header className="about-header-block">
-          <h1 className="about-main-title">About Letterly AI</h1>
+        <header className="about-header-block folio-route-header"><div>
+          <span className="editorial-kicker">05 / STUDIO NOTES</span><h1 className="about-main-title">Good work deserves good words.</h1>
           <p className="about-lead-desc">
-            A focused AI tool designed to help candidates write personalized cover letters tailored to target job roles faster.
-          </p>
+            An application workspace for turning real experience into clear, considered writing.
+          </p></div><FolioArtifact variant="pages"/>
         </header>
 
         {/* 1. What is Letterly AI? */}
@@ -63,7 +64,7 @@ export default function About() {
           <div className="tech-grid">
             <div className="tech-card">
               <div className="tech-icon-wrapper"><Sparkles size={18} /></div>
-              <h3>Groq Llama-3 AI</h3>
+              <h3>Groq AI</h3>
               <p>Powered by Groq's high-speed inference engine running Llama-3 70B models for fast text generation.</p>
             </div>
             <div className="tech-card">

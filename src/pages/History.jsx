@@ -1,3 +1,4 @@
+import FolioArtifact from '../components/FolioArtifact';
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useHistory } from '../context/HistoryContext';
@@ -109,15 +110,11 @@ export default function History() {
       </Helmet>
 
       <div className="history-container">
-        <div className="history-header">
+        <div className="history-header folio-route-header">
           <div>
-            <h1 className="page-title">
-              <HistoryIcon className="title-icon" size={32} />
-              Application History
-              <span className="count-badge">{applications ? applications.length : 0} entries</span>
-            </h1>
+            <span className="editorial-kicker">03 / DOCUMENT ARCHIVE</span><h1 className="page-title">The archive.</h1><span className="archive-counter">{applications ? applications.length : 0} saved applications</span>
             <p className="page-subtitle">Track, view, and refine all previously generated application packages.</p>
-          </div>
+          </div><FolioArtifact variant="archive"/><Link to="/workspace" className="btn btn-primary">New application</Link>
         </div>
 
         {applications && applications.length > 0 ? (
