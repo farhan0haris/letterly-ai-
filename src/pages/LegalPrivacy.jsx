@@ -12,7 +12,7 @@ export default function PrivacyPolicy() {
 
       <div className="about-container">
         <h1 className="page-title">Privacy Policy</h1>
-        <p className="page-subtitle">Last updated: August 2026</p>
+        <p className="page-subtitle">Last updated: December 20, 2026</p>
 
         <div className="legal-content">
           <section className="legal-section">
@@ -43,7 +43,7 @@ export default function PrivacyPolicy() {
 
           <section className="legal-section">
             <h2>5. Local Storage</h2>
-            <p>All application data — including generated documents, resume profiles, application history, and user preferences — is stored exclusively in your browser's localStorage. This data never leaves your device except when sent to the Groq API for generation.</p>
+            <p>Saved documents, resume profiles, application history, preferences and your API key are stored in browser localStorage. Relevant content is sent to Groq for AI operations; optional job URL extraction sends the supplied URL to AllOrigins.</p>
           </section>
 
           <section className="legal-section">
@@ -55,7 +55,7 @@ export default function PrivacyPolicy() {
             <h2>7. Third-Party Services</h2>
             <ul>
               <li><strong>Groq API:</strong> Used for AI text generation. Resume text and job descriptions are transmitted to Groq's servers during generation.</li>
-              <li><strong>AllOrigins:</strong> Used as a CORS proxy when you provide a job posting URL for text extraction.</li>
+              <li><strong>AllOrigins:</strong> Receives the job posting URL you provide for text extraction. Avoid submitting private or sensitive URLs.</li>
               <li><strong>Vercel:</strong> Hosts the static application files.</li>
               <li><strong>Google Fonts:</strong> Loads the Inter typeface.</li>
             </ul>
@@ -73,12 +73,12 @@ export default function PrivacyPolicy() {
 
           <section className="legal-section">
             <h2>10. Security</h2>
-            <p>Data transmitted to the Groq API is sent over HTTPS. Your optional API key is stored in localStorage — if you are on a shared computer, be aware that other users of the same browser profile could access it. We recommend using your own device.</p>
+            <p>Data transmitted to the Groq API is sent over HTTPS. Your personal API key is stored in localStorage, which is not an encrypted vault. Scripts running on this origin and users with access to the same browser profile may be able to read it. We recommend using your own device.</p>
           </section>
 
           <section className="legal-section">
             <h2>11. User Rights</h2>
-            <p>Since we do not collect or store your data on any server, there is no server-side data to request, export, or delete. All your data is under your control in your browser.</p>
+            <p>Since we do not collect or store your data on any server, there is no server-side data to request, export, or delete. You can manage locally saved data in your browser. For data processed by external providers, consult their respective policies.</p>
           </section>
 
           <section className="legal-section">
