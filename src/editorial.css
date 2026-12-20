@@ -487,3 +487,68 @@ body,.editorial-home,.workspace-page,.dashboard-page,.history-page,.settings-pag
 .ats-match-circle {border-color:#58f2cb}
 .nav-link.active::after {background:var(--folio-10)}
 input:focus,textarea:focus,select:focus {border-color:var(--folio-10)!important}
+
+
+/* ECLIPSE — dark-only palette. The approved titanium light theme is untouched.
+   60% carbon, 30% violet alloy, 10% solar amber. */
+[data-theme='dark'] {
+  --folio-60:#101014; --folio-60-paper:#191820;
+  --folio-30:#aaa1cf; --folio-30-soft:#302a42; --folio-30-muted:#211e2c;
+  --folio-10:#ffc477; --folio-10-soft:#ffc477;
+  --folio-on-30:#201a31; --folio-on-10:#271b10;
+  --color-bg:var(--folio-60); --color-card:var(--folio-60-paper);
+  --color-bg-secondary:var(--folio-30-muted); --color-card-hover:#282431;
+  --color-text:#f1edf8; --color-text-muted:#b9b2c9; --color-secondary:#b9b2c9;
+  --color-primary:#f1edf8; --color-primary-hover:#fff;
+  --color-accent:var(--folio-10); --color-accent-blue:var(--folio-10);
+  --color-accent-hover:#ffd89d; --color-primary-light:#3b3027;
+  --color-border:#40394e; --color-divider:#332d40;
+  --color-nav-bg:rgba(16,16,20,.97);
+  --primary:#f1edf8; --secondary:#b9b2c9;
+  --accent:#ffc477; --accent-hover:#ffd89d; --accent-blue:#ffc477;
+  --letterly-ink:#302a42; --letterly-lilac:#aaa1cf; --letterly-coral:#ffc477;
+  --color-shadow:#0005; --color-shadow-md:0 8px 24px #0005;
+}
+[data-theme='dark'] .folio-desk {
+  background-color:#302a42;
+  background-image:radial-gradient(ellipse at 52% 42%,#9c89da30,transparent 65%),linear-gradient(#aaa1cf16 1px,transparent 1px),linear-gradient(90deg,#aaa1cf16 1px,transparent 1px);
+}
+[data-theme='dark'] .folio-sheet-front,
+[data-theme='dark'] .object-layer-front,
+[data-theme='dark'] .folio-object--tracker .object-layer-front,
+[data-theme='dark'] .folio-object--settings .object-layer-front,
+[data-theme='dark'] .folio-object--legal .object-layer-front {
+  background:linear-gradient(145deg,#45405b 0%,#2c273d 55%,#1e1b2b 100%);
+  border-color:#81769c;color:#f1edf8;
+  box-shadow:5px 5px 0 #161321,0 18px 36px #0005;
+}
+[data-theme='dark'] .folio-sheet-mid,
+[data-theme='dark'] .object-layer-mid,
+[data-theme='dark'] .folio-object--archive .object-layer-mid,
+[data-theme='dark'] .paper-back {
+  background:linear-gradient(145deg,#9b91bd,#514764);border-color:#9184b1;color:#211b30;
+}
+[data-theme='dark'] .folio-sheet-back,
+[data-theme='dark'] .object-layer-back {
+  background:linear-gradient(145deg,#39314c,#191624);border-color:#665c80;color:#f1edf8;
+}
+[data-theme='dark'] .folio-sheet-front h2 {color:#f1edf8}
+[data-theme='dark'] .folio-sheet-front .folio-handnote,
+[data-theme='dark'] .object-layer-front .object-corner {color:#ffc477}
+[data-theme='dark'] .object-layer-front .object-serial {color:#b9b2c9}
+[data-theme='dark'] .folio-sheet-front .folio-rule {border-color:#706584}
+[data-theme='dark'] .folio-sheet-front .folio-sheet-top,
+[data-theme='dark'] .folio-sheet-front p {color:#e5dfef}
+[data-theme='dark'] .folio-sheet-front .folio-handnote {color:#ffc477}
+[data-theme='dark'] .folio-stamp {box-shadow:3px 3px 0 #ffc477,0 0 16px #ffc47718}
+[data-theme='dark'] .btn-primary {box-shadow:0 0 12px #ffc47712!important}
+[data-theme='dark'] .letterly-mark {background:#aaa1cf;color:#201a31}
+[data-theme='dark'] .ats-circle-card {background:#302a42;color:#f1edf8}
+[data-theme='dark'] .ats-match-circle {border-color:#ffc477}
+[data-theme='dark'] .ats-match-circle span,
+[data-theme='dark'] .ats-match-text {color:#f1edf8}
+[data-theme='dark'] .edition-feature .feature-editorial-panel {background:#302a42;color:#f1edf8;border-color:#40394e}
+[data-theme='dark'] .edition-feature .feature-editorial-panel h2 {color:#f1edf8}
+[data-theme='dark'] .edition-feature .feature-editorial-panel h2 em {color:#ffc477}
+[data-theme='dark'] .edition-feature .feature-editorial-panel>p,
+[data-theme='dark'] .edition-feature .editorial-kicker {color:#b9b2c9}
