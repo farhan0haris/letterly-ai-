@@ -58,7 +58,7 @@ export default function TermsOfService() {
 
           <section className="legal-section">
             <h2>8. Data and Account Responsibilities</h2>
-            <p>Letterly AI does not require account creation. All data is stored locally in your browser. If you provide your own Groq API key, you are responsible for its security and any usage charges incurred on your Groq account. We store the key only in your browser's localStorage and transmit it only to the Groq API.</p>
+            <p>Letterly AI does not require account creation. Saved application data is stored locally in your browser; relevant content is transmitted to Groq for AI processing, and optional URL extraction uses AllOrigins. AI features require your own Groq API key. You are responsible for its security and any usage charges incurred on your Groq account. We store the key only in your browser's localStorage and transmit it only to the Groq API.</p>
           </section>
 
           <section className="legal-section">
