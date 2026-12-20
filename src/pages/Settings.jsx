@@ -62,6 +62,7 @@ export default function Settings() {
     removeItem('letterly-resumes');
     removeItem('letterly-active-resume');
     removeItem(STORAGE_KEYS.FORM_DATA);
+    removeItem(STORAGE_KEYS.API_KEY);
     setName('');
     setEmail('');
     setShowClearConfirm(false);
