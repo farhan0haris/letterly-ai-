@@ -1,7 +1,40 @@
 import { generatePrompt } from '../src/utils/constants.js';
 
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const GROQ_MODEL = process.env.GROQ_MODEL?.trim() || 'llama-3.3-70b-versatile';
+const GROQ_MODEL = process.env.GROQ_MODEL?.trim() || '';
+const PREFERRED_MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.1-8b-instant', 'llama-3.3-70b-versatile'];
+let cachedModel = null;
+
+async function activeModels(apiKey) {
+  const res = await fetch('https://api.groq.com/openai/v1/models', {
+    headers: { Authorization: 'Bearer ' + apiKey },
+    signal: AbortSignal.timeout(5000)
+  });
+  if (!res.ok) throw await providerError(res);
+  const data = await res.json();
+  const active = new Set((data.data || []).filter(m => m.active !== false).map(m => m.id));
+  return [...new Set([GROQ_MODEL, ...PREFERRED_MODELS])].filter(id => id && active.has(id));
+}
+
+async function chatCompletion(apiKey, options) {
+  const candidates = cachedModel ? [cachedModel] : await activeModels(apiKey);
+  if (!candidates.length) throw new GroqRequestError('Configured Groq model is unavailable. Set GROQ_MODEL to an active chat model.');
+  const attempt = model => fetch(GROQ_API_URL, {
+    ...options,
+    signal: AbortSignal.timeout(15000),
+    body: JSON.stringify({ ...JSON.parse(options.body), model })
+  });
+  let response = await attempt(candidates[0]);
+  if (response.ok) { cachedModel = candidates[0]; return response; }
+  const payload = await response.clone().json().catch(() => ({}));
+  if (response.status !== 404 && !/model_not_found|model_decommissioned/i.test(String(payload?.error?.code || ''))) return response;
+  cachedModel = null;
+  const alternatives = (await activeModels(apiKey)).filter(id => id !== candidates[0]);
+  if (!alternatives.length) return response;
+  response = await attempt(alternatives[0]);
+  if (response.ok) cachedModel = alternatives[0];
+  return response;
+}
 
 class GroqRequestError extends Error {}
 
@@ -62,7 +95,7 @@ export const generateCoverLetter = async (apiKey, resumeText, jobDescription, co
   try {
     const prompt = generatePrompt(resumeText, jobDescription, companyName, position, tone);
 
-    const response = await fetch(GROQ_API_URL, {
+    const response = await chatCompletion(apiKey, {
       method: 'POST',
       signal: AbortSignal.timeout(25000),
       headers: {
@@ -157,7 +190,7 @@ Your response must be strictly a valid JSON object with the following structure:
 }
 Return ONLY valid JSON. Do not include markdown formatting like \`\`\`json or any other text before or after the JSON.`;
 
-    const response = await fetch(GROQ_API_URL, {
+    const response = await chatCompletion(apiKey, {
       method: 'POST',
       signal: AbortSignal.timeout(25000),
       headers: {
@@ -213,7 +246,7 @@ Your response must be strictly a valid JSON object with the following structure:
 }
 Return ONLY valid JSON. Do not include markdown formatting like \`\`\`json or any other text before or after the JSON.`;
 
-    const response = await fetch(GROQ_API_URL, {
+    const response = await chatCompletion(apiKey, {
       method: 'POST',
       signal: AbortSignal.timeout(25000),
       headers: {
@@ -272,7 +305,7 @@ Your response must be strictly a valid JSON object with the following structure:
 }
 Return ONLY valid JSON. Do not include markdown formatting like \`\`\`json or any other text before or after the JSON.`;
 
-    const response = await fetch(GROQ_API_URL, {
+    const response = await chatCompletion(apiKey, {
       method: 'POST',
       signal: AbortSignal.timeout(25000),
       headers: {
@@ -353,7 +386,7 @@ Your response must be strictly a valid JSON object with the following structure:
 }
 Return ONLY valid JSON. Do not include markdown formatting like \`\`\`json or any other text before or after the JSON.`;
 
-    const response = await fetch(GROQ_API_URL, {
+    const response = await chatCompletion(apiKey, {
       method: 'POST',
       signal: AbortSignal.timeout(25000),
       headers: {
@@ -405,7 +438,7 @@ Instruction: ${instruction} (e.g. "make it shorter", "more professional", "more 
 
 Return ONLY the refined document text. Do not include any explanations, markdown code fences, or intro/outro text. Just output the raw rewritten text.`;
 
-    const response = await fetch(GROQ_API_URL, {
+    const response = await chatCompletion(apiKey, {
       method: 'POST',
       signal: AbortSignal.timeout(25000),
       headers: {
