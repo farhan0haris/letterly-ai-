@@ -46,7 +46,7 @@ const ApiKeyModal = ({ isOpen, onClose, onSave }) => {
       <div className="modal-card">
         <h2 className="modal-title">Enter Your Groq API Key</h2>
         <p className="modal-description">
-          Your API key is stored locally in your browser and never sent to any server other than Groq.
+          Your key is saved in browser local storage and sent to Groq for AI requests. Use a trusted device and your own key.
         </p>
         
         <div className="input-group">
@@ -74,7 +74,7 @@ const ApiKeyModal = ({ isOpen, onClose, onSave }) => {
           rel="noopener noreferrer"
           className="get-key-link"
         >
-          Get your free API key from Groq Console
+          Create your API key in Groq Console
         </a>
         
         <div className="modal-actions">
