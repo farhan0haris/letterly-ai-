@@ -1,13 +1,32 @@
 import { generatePrompt } from '../src/utils/constants.js';
 
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const GROQ_MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+const GROQ_MODEL = process.env.GROQ_MODEL?.trim() || 'llama-3.3-70b-versatile';
+
+class GroqRequestError extends Error {}
+
+async function providerError(response) {
+  const status = response.status;
+  const payload = await response.json().catch(() => ({}));
+  const code = String(payload?.error?.code || '');
+  // Never log provider response bodies, prompts, or API credentials.
+  console.warn('Groq request rejected', { status, model: GROQ_MODEL });
+  if (status === 401) return new GroqRequestError('Groq rejected the configured API key (401). Check GROQ_API_KEY in Vercel.');
+  if (status === 403) return new GroqRequestError('Groq denied access (403). Check key permissions.');
+  if (status === 429) return new GroqRequestError('Groq rate limit or quota reached (429).');
+  if (status === 404 || /model_not_found|model_decommissioned/i.test(code)) return new GroqRequestError('Configured Groq model is unavailable. Set GROQ_MODEL to an active chat model.');
+  if (status === 400) return new GroqRequestError('Groq rejected the request (400). Check model compatibility and input size.');
+  return new GroqRequestError('Groq request failed (' + status + ').');
+}
 
 /**
  * Parses Groq API errors into clean, user-friendly messages.
  */
 const getCleanErrorMessage = (error) => {
   const msg = error?.message || String(error);
+  if (error instanceof GroqRequestError) return msg;
+  if (error?.name === 'TimeoutError' || error?.name === 'AbortError') return 'AI provider request timed out.';
+  if (error instanceof SyntaxError) return 'AI provider returned invalid JSON.';
 
   if (msg.includes('rate_limit') || msg.includes('429') || msg.includes('quota')) {
     return 'You have exceeded the free API rate limit. Please wait 1-2 minutes and try again.';
@@ -69,9 +88,7 @@ export const generateCoverLetter = async (apiKey, resumeText, jobDescription, co
     });
 
     if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      const errorMsg = errorData?.error?.message || `API request failed with status ${response.status}`;
-      throw new Error(errorMsg);
+      throw await providerError(response);
     }
 
     const data = await response.json();
@@ -159,7 +176,7 @@ Return ONLY valid JSON. Do not include markdown formatting like \`\`\`json or an
     });
 
     if (!response.ok) {
-      throw new Error(`API request failed with status ${response.status}`);
+      throw await providerError(response);
     }
 
     const data = await response.json();
@@ -215,7 +232,7 @@ Return ONLY valid JSON. Do not include markdown formatting like \`\`\`json or an
     });
 
     if (!response.ok) {
-      throw new Error(`API request failed with status ${response.status}`);
+      throw await providerError(response);
     }
 
     const data = await response.json();
@@ -274,7 +291,7 @@ Return ONLY valid JSON. Do not include markdown formatting like \`\`\`json or an
     });
 
     if (!response.ok) {
-      throw new Error(`API request failed with status ${response.status}`);
+      throw await providerError(response);
     }
 
     const data = await response.json();
@@ -356,7 +373,7 @@ Return ONLY valid JSON. Do not include markdown formatting like \`\`\`json or an
     });
 
     if (!response.ok) {
-      throw new Error(`API request failed with status ${response.status}`);
+      throw await providerError(response);
     }
 
     const data = await response.json();
@@ -407,7 +424,7 @@ Return ONLY the refined document text. Do not include any explanations, markdown
     });
 
     if (!response.ok) {
-      throw new Error(`API request failed with status ${response.status}`);
+      throw await providerError(response);
     }
 
     const data = await response.json();

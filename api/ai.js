@@ -53,6 +53,8 @@ export default async function handler(req, res) {
   } catch (error) {
     const message = String(error?.message || '');
     if (/rate limit|quota/i.test(message)) return res.status(429).json({ error: 'AI usage limit reached. Try again later.' });
-    return res.status(502).json({ error: 'AI request failed. Check the service configuration or try again.' });
+    const safe = /^(Groq rejected the configured API key|Groq denied access|Configured Groq model is unavailable|Groq rejected the request|Groq request failed \(|AI provider request timed out|AI provider returned invalid JSON)/.test(message);
+    console.warn('Letterly AI operation failed', { action: body.action, reason: safe ? message : 'Unexpected provider or parsing error' });
+    return res.status(502).json({ error: safe ? message : 'AI request failed. Check the Vercel function logs or try again.' });
   }
 }
