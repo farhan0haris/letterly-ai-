@@ -1,3 +1,4 @@
+import FolioArtifact from '../components/FolioArtifact';
 import React, { useState, useMemo } from 'react';
 import { useHistory } from '../context/HistoryContext';
 import { useToast } from '../context/ToastContext';
@@ -136,12 +137,12 @@ export default function Dashboard() {
 
       <div className="container dashboard-container">
         {/* Welcome Section & Statistics */}
-        <div className="dashboard-header">
+        <div className="dashboard-header folio-route-header">
           <div>
-            <h1>Dashboard</h1>
+            <span className="editorial-kicker">02 / APPLICATION TRACKER</span><h1>Keep moving.</h1>
             <p className="subtitle">Manage and track your active job applications in one workspace.</p>
           </div>
-          <div className="quick-actions">
+          <FolioArtifact variant="tracker"/><div className="quick-actions">
             <Link to="/workspace" className="btn btn-primary">
               <Plus size={16} /> New Application
             </Link>
@@ -149,7 +150,7 @@ export default function Dashboard() {
         </div>
 
         {/* Stats Grid */}
-        <div className="stats-grid">
+        <div className="folio-section-bar"><span>01 / PERFORMANCE INDEX</span><span>YOUR APPLICATION DATA</span></div><div className="stats-grid">
           <div className="stat-card">
             <div className="stat-label">Total Applications</div>
             <div className="stat-value">{stats.total}</div>
@@ -169,7 +170,7 @@ export default function Dashboard() {
         </div>
 
         {/* Filters and View Controls */}
-        <div className="dashboard-controls">
+        <div className="folio-section-bar"><span>02 / OPPORTUNITY PIPELINE</span><span>BOARD / LIST</span></div><div className="dashboard-controls">
           <div className="search-box">
             <Search size={16} className="search-icon" />
             <input 

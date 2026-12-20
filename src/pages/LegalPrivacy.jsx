@@ -1,18 +1,19 @@
+import FolioArtifact from '../components/FolioArtifact';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import './About.css';
 
 export default function PrivacyPolicy() {
   return (
-    <div className="about-page">
+    <div className="about-page folio-legal-page">
       <Helmet>
         <title>Privacy Policy — Letterly AI</title>
         <meta name="description" content="Learn how Letterly AI handles your data. Local-first architecture, no databases, no tracking." />
       </Helmet>
 
       <div className="about-container">
-        <h1 className="page-title">Privacy Policy</h1>
-        <p className="page-subtitle">Last updated: December 20, 2026</p>
+        <header className="folio-route-header"><div><span className="editorial-kicker">06 / DATA & PRIVACY</span><h1 className="page-title">Privacy Policy</h1>
+        <p className="page-subtitle">Last updated: December 20, 2026</p></div><FolioArtifact variant="legal"/></header>
 
         <div className="legal-content">
           <section className="legal-section">

@@ -1,3 +1,4 @@
+import FolioArtifact from '../components/FolioArtifact';
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -77,8 +78,7 @@ export default function Settings() {
       </Helmet>
 
       <div className="settings-container">
-        <h1 className="page-title">Settings</h1>
-        <p className="page-subtitle">Configure and manage your local letter workspace settings.</p>
+        <header className="folio-route-header settings-masthead"><div><span className="editorial-kicker">04 / PERSONAL CONTROLS</span><h1 className="page-title">Make it yours.</h1><p className="page-subtitle">Configure and manage your local letter workspace settings.</p></div><FolioArtifact variant="settings"/></header>
 
         {/* ACCOUNT */}
         <section className="settings-section">
