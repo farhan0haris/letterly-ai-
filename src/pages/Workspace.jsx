@@ -15,7 +15,7 @@ import {
   analyzeAtsMatch, 
   generateAppPackage, 
   refineAppDocument 
-} from '../services/gemini';
+} from '../services/groq';
 import { WRITING_TONES, STORAGE_KEYS, DEFAULT_API_KEY } from '../utils/constants';
 import { getItem, setItem } from '../utils/storage';
 import { exportToPDF, exportToDOCX } from '../utils/pdfExport';
@@ -123,11 +123,20 @@ export default function Workspace() {
 
   // --- STEP 2 HANDLERS (Job Analysis) ---
   const handleScrapeUrl = async () => {
-    if (!jobUrl) return;
+    if (!jobUrl.trim()) return;
+    let url;
+    try {
+      url = new URL(jobUrl.trim());
+      if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) throw new Error('Invalid URL');
+    } catch {
+      addToast('Enter a public HTTP or HTTPS job posting URL.', 'error');
+      return;
+    }
     playButtonSound();
     setIsScraping(true);
     try {
-      const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(jobUrl)}`);
+      const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url.href)}`);
+      if (!res.ok) throw new Error('URL extraction failed');
       const data = await res.json();
       if (data.contents) {
         const text = data.contents.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();

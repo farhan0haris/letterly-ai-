@@ -52,8 +52,8 @@ export const HistoryProvider = ({ children }) => {
   const addToHistory = useCallback((item) => {
     const newItem = {
       ...item,
-      id: Date.now().toString(),
-      date: new Date().toISOString(),
+      id: item.id || Date.now().toString(),
+      date: item.date || new Date().toISOString(),
     };
     setHistory((prevHistory) => [newItem, ...prevHistory]);
   }, []);
@@ -64,6 +64,13 @@ export const HistoryProvider = ({ children }) => {
 
   const clearHistory = useCallback(() => {
     setHistory([]);
+  }, []);
+
+  const clearAllData = useCallback(() => {
+    setHistory([]);
+    setApplications([]);
+    setSavedResumes([]);
+    setActiveResumeState(null);
   }, []);
 
   const searchHistory = useCallback((query) => {
@@ -179,6 +186,7 @@ export const HistoryProvider = ({ children }) => {
       addToHistory,
       deleteFromHistory,
       clearHistory,
+      clearAllData,
       searchHistory,
       // New fields
       applications,
@@ -197,6 +205,7 @@ export const HistoryProvider = ({ children }) => {
       addToHistory,
       deleteFromHistory,
       clearHistory,
+      clearAllData,
       searchHistory,
       applications,
       savedResumes,

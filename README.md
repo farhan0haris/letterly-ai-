@@ -132,3 +132,7 @@ Built by **Farhan Haris**
 <img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:18181b,100:2563eb&height=90&section=footer" />
 
 </div>
+
+## License
+
+Released under the [MIT License](LICENSE).

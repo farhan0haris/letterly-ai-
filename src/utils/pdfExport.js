@@ -91,12 +91,14 @@ export const exportToPDF = (content, companyName = '', position = '', template =
   doc.save(filename);
 };
 
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+
 export const exportToDOCX = (content, companyName = '', position = '', docType = 'Document') => {
   const header = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-  <head><title>${docType}</title><style>body { font-family: Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #111111; }</style></head>
+  <head><title>${escapeHtml(docType)}</title><style>body { font-family: Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #111111; }</style></head>
   <body>`;
   const footer = `</body></html>`;
-  const html = header + `<h2>${companyName}</h2><h3>${position}</h3><h4>${docType}</h4><p>${content.replace(/\n/g, '<br>')}</p>` + footer;
+  const html = header + `<h2>${escapeHtml(companyName)}</h2><h3>${escapeHtml(position)}</h3><h4>${escapeHtml(docType)}</h4><p>${escapeHtml(content).replace(/\n/g, '<br>')}</p>` + footer;
   const blob = new Blob(['\ufeff' + html], {
     type: 'application/msword'
   });
@@ -109,4 +111,5 @@ export const exportToDOCX = (content, companyName = '', position = '', docType =
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 };

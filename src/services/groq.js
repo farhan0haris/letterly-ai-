@@ -1,4 +1,4 @@
-import { generatePrompt } from '../utils/constants';
+import { generatePrompt } from '../utils/constants.js';
 
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const GROQ_MODEL = 'llama-3.3-70b-versatile';
@@ -82,7 +82,7 @@ export const generateCoverLetter = async (apiKey, resumeText, jobDescription, co
       const parsed = JSON.parse(text);
       return parsed;
     } catch (e) {
-      console.error('Failed to parse AI response as JSON:', text);
+      console.error('Failed to parse AI response as JSON.');
       return {
         coverLetter: text.trim(),
         interviewQuestions: [],

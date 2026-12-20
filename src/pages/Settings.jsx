@@ -11,7 +11,7 @@ import './Settings.css';
 
 export default function Settings() {
   const { theme, setTheme } = useTheme();
-  const { clearHistory } = useHistory();
+  const { clearAllData } = useHistory();
   const { addToast } = useToast();
 
   // Account
@@ -55,7 +55,7 @@ export default function Settings() {
   };
 
   const handleClearAll = () => {
-    clearHistory();
+    clearAllData();
     removeItem('letterly-user-name');
     removeItem('letterly-user-email');
     removeItem('letterly-applications');
@@ -163,7 +163,7 @@ export default function Settings() {
         <section className="settings-section">
           <h2 className="settings-heading"><Shield size={16} /> DATA</h2>
           <p className="settings-desc">
-            All data is cached locally on your device. We do not store your documents on any servers.
+            Saved data is kept in your browser. Relevant content is sent to Groq for AI processing.
           </p>
           <div className="settings-actions">
             <button className="btn btn-outline btn-sm" onClick={handleExportData}>
