@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-labelledby="title desc">
+<title id="title">Letterly AI — Career instruments</title><desc id="desc">Futuristic titanium and mint typography with an exploded stack of metallic application documents.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b131c"/><stop offset="1" stop-color="#173447"/></linearGradient>
+<linearGradient id="paper" x2=".85" y2="1"><stop stop-color="#f4ffff"/><stop offset=".45" stop-color="#c4dce5"/><stop offset="1" stop-color="#779aab"/></linearGradient>
+<linearGradient id="metal" x2="1" y2="1"><stop stop-color="#7192a4"/><stop offset="1" stop-color="#1a3548"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#58f2cb" stop-opacity=".23"/><stop offset="1" stop-color="#58f2cb" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#a9c3d2" stroke-opacity=".12"/></pattern>
+</defs>
+<rect width="1280" height="520" fill="url(#bg)"/><rect width="1280" height="520" fill="url(#grid)"/><ellipse cx="1010" cy="260" rx="310" ry="240" fill="url(#halo)"/>
+<path d="M48 52H1232M48 467H1232" stroke="#a9c3d2" stroke-opacity=".5"/>
+<g font-family="monospace" font-size="13" fill="#a9c3d2" letter-spacing="2"><text x="48" y="37">LETTERLY / CAREER INSTRUMENTS</text><text x="1232" y="37" text-anchor="end">FOLIO / 01—06</text><text x="48" y="490">RESUME INTELLIGENCE  /  ROLE ALIGNMENT  /  APPLICATION WRITING</text><text x="1232" y="490" text-anchor="end">ION EDITION</text></g>
+<g font-family="Arial,Helvetica,sans-serif" font-weight="900" letter-spacing="-6"><text x="48" y="182" font-size="106" fill="#ecfaff">LETTERLY<tspan fill="#58f2cb">.</tspan></text><text x="52" y="263" font-size="71" fill="#ecfaff" letter-spacing="-3">MAKE YOUR</text><text x="48" y="354" font-size="100" fill="#ecfaff">MOVE<tspan fill="#58f2cb">.</tspan></text></g>
+<text x="54" y="405" font-family="Arial,sans-serif" font-size="19" fill="#a9c3d2">One workspace for the next chapter of your career.</text>
+<g transform="translate(980 265)"><ellipse cx="2" cy="160" rx="174" ry="25" fill="#07111a" opacity=".65"/>
+<g transform="translate(50 -28) rotate(16)"><rect x="-117" y="-151" width="234" height="302" rx="5" fill="#0b131c" stroke="#739aad" stroke-width="2"/><path d="M-94-116H94M-94-80H49M-94-61H78M-94-42H60M-94-23H84" stroke="#a9c3d2" opacity=".45"/><text x="-94" y="123" font-family="monospace" font-size="12" fill="#58f2cb">03 / OUTREACH</text></g>
+<g transform="translate(-47 -6) rotate(-14)"><rect x="-117" y="-151" width="234" height="302" rx="5" fill="url(#metal)" stroke="#a9c3d2"/><path d="M-94-115H94M-94-78H71M-94-58H89M-94-38H54M-94-18H80" stroke="#d8e9ef" opacity=".5"/><text x="-94" y="123" font-family="monospace" font-size="12" fill="#ecfaff">02 / ROLE MATCH</text></g>
+<g transform="rotate(-3)"><rect x="-112" y="-146" width="234" height="302" rx="5" fill="#688a9b"/><rect x="-117" y="-151" width="234" height="302" rx="5" fill="url(#paper)" stroke="#e7f5f7"/><text x="-94" y="-122" font-family="monospace" font-size="12" fill="#173447">01 / APPLICATION</text><path d="M-94-106H94" stroke="#688a9b"/><text x="-94" y="-47" font-family="Arial,sans-serif" font-weight="900" font-size="42" fill="#173447" letter-spacing="-2">NEXT</text><text x="-94" y="-4" font-family="Arial,sans-serif" font-weight="900" font-size="42" fill="#173447" letter-spacing="-2">CHAPTER.</text><rect x="-94" y="22" width="145" height="9" fill="#58f2cb"/><path d="M-94 48H94M-94 65H80M-94 82H92M-94 99H33" stroke="#507383" stroke-width="2"/><text x="-94" y="132" font-family="monospace" font-size="10" fill="#173447">EDIT / REVIEW / SEND</text><circle cx="89" cy="126" r="10" fill="#173447"/><path d="m84 126 3 3 6-7" stroke="#58f2cb" stroke-width="2" fill="none"/></g></g>
+<path d="M757 105h25v-25M1205 419h-25v25" fill="none" stroke="#58f2cb" stroke-width="2"/>
+</svg>

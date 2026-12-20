@@ -1,136 +1,175 @@
 <div align="center">
 
-<img width="100%" alt="Letterly AI — Job application workspace" src="https://capsule-render.vercel.app/api?type=waving&color=0:18181b,100:2563eb&height=190&section=header&text=LETTERLY%20AI&fontSize=52&fontColor=ffffff&fontAlignY=42&desc=Your%20job%20application%20workspace&descAlignY=65&descSize=17" />
+<img src="docs/artwork/letterly-hero.svg" width="100%" alt="Letterly AI — futuristic metallic document composition" />
 
-**From resume to application — one connected workspace.**
+<br/>
 
-Analyze the role. Understand your match. Write with confidence.
+**A career workbench for the next chapter.**
 
-![React](https://img.shields.io/badge/React-18181b?style=for-the-badge&logo=react)
-![Vite](https://img.shields.io/badge/Vite-18181b?style=for-the-badge&logo=vite)
-![Groq](https://img.shields.io/badge/Groq-18181b?style=for-the-badge)
-![Server-side AI](https://img.shields.io/badge/Server-side AI-2563eb?style=for-the-badge)
+Turn your experience into a considered application — from resume intelligence to tailored writing and opportunity tracking.
 
-[Features](#features) · [Quick start](#quick-start) · [Privacy](#privacy--security) · [Architecture](#architecture)
+![React](https://img.shields.io/badge/React-173447?style=for-the-badge&logo=react&logoColor=58F2CB)
+![Vite](https://img.shields.io/badge/Vite-173447?style=for-the-badge&logo=vite&logoColor=58F2CB)
+![Groq](https://img.shields.io/badge/Groq-173447?style=for-the-badge)
+![Vercel](https://img.shields.io/badge/Vercel-173447?style=for-the-badge&logo=vercel)
+![MIT](https://img.shields.io/badge/License-MIT-00776F?style=for-the-badge)
+
+[Experience](#experience) · [Features](#features) · [Quick start](#quick-start) · [Architecture](#architecture) · [Security](#privacy--security)
 
 </div>
 
 ---
 
-## Overview
+## Experience
 
-Letterly AI is a local-first job application workspace that turns resume information and job descriptions into structured insights and tailored application documents. It uses Groq for AI processing and keeps saved profiles and application history in the browser, without an application-owned backend database.
+Letterly AI brings the entire job application process into a single local-first workspace. Import your resume, understand the target role, compare your experience with its requirements, generate a complete document package and track the opportunity.
+
+<div align="center">
+<img src="docs/artwork/letterly-themes.svg" width="100%" alt="Illustrated ION light and ECLIPSE dark themes with conceptual workspace previews" />
+<p><sub>AI-authored vector concept artwork — illustrative, not live screenshots.</sub></p>
+</div>
+
+| ION / Light | ECLIPSE / Dark |
+| :--- | :--- |
+| Titanium Silver · Ocean Alloy · Ion Teal | Carbon Black · Violet Alloy · Solar Amber |
+| Cool metallic surfaces and restrained contrast | Cinematic dark surfaces and warm amber highlights |
+
+The FOLIO interface uses a 60–30–10 visual hierarchy, Barlow Condensed display typography, IBM Plex Sans and IBM Plex Mono, responsive layouts and lightweight CSS 3D document artifacts. No WebGL dependency is required.
 
 ## Features
 
 <div align="center">
 <table>
 <tr>
-<td width="50%" align="center"><h3>01 / Resume intelligence</h3><p>Extract text from PDF, DOCX or TXT files and organize skills, education, experience, projects and certifications into an editable profile.</p></td>
-<td width="50%" align="center"><h3>02 / Job analysis</h3><p>Extract requirements, keywords, responsibilities and preferred skills from a job description.</p></td>
+<td width="50%" align="center"><h3>01 / RESUME INTELLIGENCE</h3><p>Import PDF, DOCX or TXT and review an editable profile of skills, experience, education and projects.</p></td>
+<td width="50%" align="center"><h3>02 / ROLE ANALYSIS</h3><p>Extract job requirements, keywords and preferred skills from a target description.</p></td>
 </tr>
 <tr>
-<td align="center"><h3>03 / ATS-style matching</h3><p>Review an AI-estimated match score, matched skills, skill gaps and improvement suggestions.</p></td>
-<td align="center"><h3>04 / Application package</h3><p>Generate cover letters, application emails and LinkedIn outreach messages tailored to a role.</p></td>
+<td align="center"><h3>03 / ATS-STYLE MATCH</h3><p>Explore an AI-estimated match score, relevant skills, gaps and suggestions.</p></td>
+<td align="center"><h3>04 / DOCUMENT STUDIO</h3><p>Generate six tailored application documents, then edit and refine the wording.</p></td>
 </tr>
 <tr>
-<td align="center"><h3>05 / Refine & export</h3><p>Edit, refine, copy and export generated documents using the available document tools.</p></td>
-<td align="center"><h3>06 / Personal workspace</h3><p>Reuse saved resume profiles, revisit application history and switch between light and dark themes.</p></td>
+<td align="center"><h3>05 / EXPORT & REFINE</h3><p>Copy content, choose available PDF templates, or export Word-compatible documents.</p></td>
+<td align="center"><h3>06 / CAREER TRACKER</h3><p>Manage applications with board and list views, document history and locally saved profiles.</p></td>
 </tr>
 </table>
 </div>
 
-AI-generated matches are estimates, not official employer ATS scores. Review every generated document for accuracy before submitting it.
+### Six documents. One opportunity.
+
+| 01 — Cover letter | 02 — Short cover letter | 03 — Recruiter email |
+| :--- | :--- | :--- |
+| 04 — Application email | 05 — LinkedIn connection | 06 — LinkedIn follow-up |
+
+> ATS-style scores are AI estimates, not an employer's actual ATS results. Review every generated document for accuracy before sending it.
 
 ## Quick start
 
-Install a Node.js version supported by the project's Vite version, then run:
+Use Node.js 22.12+ (or a newer supported LTS version) and npm.
 
 ```bash
 git clone https://github.com/farhan0haris/letterly-ai-.git
 cd letterly-ai-
-npm install
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Open the local URL printed by Vite. Plain Vite serves the interface; AI operations require the serverless endpoint.
 
-### Configure hosted AI
+### AI configuration
 
-Create your own authorized Groq API key in the [Groq Console](https://console.groq.com/keys). In Vercel, set the server-only environment variable `GROQ_API_KEY` and redeploy. Visitors do not enter keys. Never use a `VITE_` prefix for a secret.
+Create an authorized key in the [Groq Console](https://console.groq.com/keys), then set these environment variables in Vercel for the desired deployment environments:
 
-For local AI development, use `vercel dev` with the server environment configured; plain Vite serves the interface only. Configure a Vercel Firewall rate limit for `/api/ai` before opening the app to unrestricted public traffic. The function includes best-effort per-instance throttling, not a distributed quota.
+| Variable | Required | Purpose |
+| :--- | :---: | :--- |
+| `GROQ_API_KEY` | Yes | Server-only AI credential |
+| `GROQ_MODEL` | No | Preferred chat model, when available |
 
-To create and preview a production build:
+The backend discovers available Groq models and can fall back to another supported candidate if a model is retired. Visitors do not need to supply a key.
+
+For local AI development, use the Vercel CLI with the server environment configured:
 
 ```bash
+npx vercel dev
+```
+
+Never use a `VITE_` prefix for a secret. Never commit real credentials or paste them into public issues.
+
+### Build and test
+
+```bash
+npm test
 npm run build
 npm run preview
 ```
 
-## Privacy & security
-
-- Resume file text extraction takes place in the browser. AI-assisted parsing, matching, generation and refinement send relevant content through the Vercel API to Groq over HTTPS.
-- Saved profiles, history, preferences are stored in browser local storage. Local storage is not an encrypted vault; avoid shared or untrusted browser profiles.
-- Optional job URL extraction sends the supplied URL to the AllOrigins proxy. Paste the job description instead if the URL is private or sensitive.
-- Letterly AI does not operate an application backend database. External providers have their own data handling practices, including [Groq's privacy policy](https://groq.com/privacy).
-- Never place a private API key in a Vite `VITE_` environment variable or commit it to the repository. Clear site storage to remove locally saved keys and data.
+The preview command serves the built frontend only; use Vercel for end-to-end AI operations.
 
 ## Architecture
 
-```text
-Resume file / Job description
-            |
-      Browser workspace
-            |
-   Text extraction & editable profile
-            |
-     Vercel API → Groq (server key)
-            |
-   Job analysis / ATS-style matching
-            |
-    Application package & refinement
-            |
-       Edit / Export / Save locally
+```mermaid
+flowchart TD
+    A[Resume file and job description] --> B[React workspace]
+    B --> C[Browser text extraction]
+    C --> D[POST /api/ai]
+    D --> E[Server-only Groq integration]
+    E --> D
+    D --> B
+    B --> F[Review and refine documents]
+    F --> G[PDF / Word-compatible export]
+    F --> H[Browser local storage]
+    H --> I[Tracker and history]
 ```
 
 ```text
+api/              Vercel serverless AI endpoint
+server/           Groq model discovery and AI operations
 src/
-  components/   Shared UI and API key prompt
-  context/      Theme, history and toast state
-  pages/        Workspace, dashboard, history and settings
-  services/     Groq-powered AI operations and resume parsing
-  utils/        Storage, prompts and document export
+  components/     Shared interface and CSS 3D artifacts
+  context/        Theme, history and toast state
+  pages/          Workspace, tracker, archive and settings
+  services/       Browser API client and resume extraction
+  utils/          Prompts, storage and document export
+  editorial.css   FOLIO visual system, ION and ECLIPSE themes
+docs/artwork/     AI-authored vector brand illustrations
+tests/            Storage and fallback-key checks
 ```
+
+## Privacy & security
+
+- Resume text extraction happens in the browser; relevant content is sent via the Vercel API to Groq for AI processing.
+- Saved profiles, application history and preferences stay in browser localStorage. This is not an encrypted vault.
+- Optional job URL extraction sends the URL to AllOrigins; paste the description instead for private or sensitive URLs.
+- The application has no application-owned backend database. External providers have their own data practices; see [Groq's privacy policy](https://groq.com/privacy).
+- The API uses a server-only credential and best-effort per-instance throttling. Configure distributed or edge rate limiting for unrestricted public deployments.
+- Review and rotate any credential previously exposed in source history or client-side deployments.
 
 ## Technology stack
 
 <div align="center">
-<img alt="React, Vite, JavaScript, HTML and CSS" src="https://skillicons.dev/icons?i=react,vite,js,html,css&theme=dark" />
+<img src="https://skillicons.dev/icons?i=react,vite,js,html,css,vercel&theme=dark" alt="React, Vite, JavaScript, HTML, CSS and Vercel" />
 </div>
 
 | Layer | Technology |
-| --- | --- |
-| Interface | React, React Router, custom CSS |
-| Build tooling | Vite |
-| AI | Groq API, Llama model configured in the service |
-| Resume extraction | PDF.js, Mammoth |
-| PDF export | jsPDF |
-| Storage | Browser localStorage |
-| Icons | Lucide React |
+| :--- | :--- |
+| Interface | React, React Router, Lucide, CSS 3D |
+| Build | Vite |
+| AI | Groq, server-side model selection |
+| Hosting | Vercel serverless functions |
+| Extraction | PDF.js, Mammoth |
+| Export | jsPDF, Word-compatible HTML |
+| Persistence | Browser localStorage |
 
-## Developer
+---
 
 <div align="center">
 
-Built by **Farhan Haris**
+**Designed & developed by Farhan Haris**
 
 [GitHub](https://github.com/farhan0haris) · [LinkedIn](https://www.linkedin.com/in/farhan-haris-2651a5323/) · [Email](mailto:farhanharis100@gmail.com)
 
-<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:18181b,100:2563eb&height=90&section=footer" />
+Released under the [MIT License](LICENSE).
+
+**LETTERLY / MAKE YOUR MOVE.**
 
 </div>
-
-## License
-
-Released under the [MIT License](LICENSE).
