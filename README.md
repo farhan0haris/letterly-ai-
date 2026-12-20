@@ -9,7 +9,7 @@ Analyze the role. Understand your match. Write with confidence.
 ![React](https://img.shields.io/badge/React-18181b?style=for-the-badge&logo=react)
 ![Vite](https://img.shields.io/badge/Vite-18181b?style=for-the-badge&logo=vite)
 ![Groq](https://img.shields.io/badge/Groq-18181b?style=for-the-badge)
-![BYOK](https://img.shields.io/badge/BYOK-2563eb?style=for-the-badge)
+![Server-side AI](https://img.shields.io/badge/Server-side AI-2563eb?style=for-the-badge)
 
 [Features](#features) · [Quick start](#quick-start) · [Privacy](#privacy--security) · [Architecture](#architecture)
 
@@ -55,13 +55,11 @@ npm run dev
 
 Open `http://localhost:5173`.
 
-### Configure your API key
+### Configure hosted AI
 
-1. Create a personal API key in the [Groq Console](https://console.groq.com/keys).
-2. Enter it in the application's API key prompt.
-3. Retry the AI action.
+Create your own authorized Groq API key in the [Groq Console](https://console.groq.com/keys). In Vercel, set the server-only environment variable `GROQ_API_KEY` and redeploy. Visitors do not enter keys. Never use a `VITE_` prefix for a secret.
 
-Letterly AI uses a **bring-your-own-key (BYOK)** model. No shared fallback key is bundled with the application. Groq usage limits and pricing apply to your own account.
+For local AI development, use `vercel dev` with the server environment configured; plain Vite serves the interface only. Configure a Vercel Firewall rate limit for `/api/ai` before opening the app to unrestricted public traffic. The function includes best-effort per-instance throttling, not a distributed quota.
 
 To create and preview a production build:
 
@@ -72,8 +70,8 @@ npm run preview
 
 ## Privacy & security
 
-- Resume file text extraction takes place in the browser. AI-assisted parsing, matching, generation and refinement send relevant content to Groq over HTTPS.
-- Saved profiles, history, preferences and your API key are stored in browser local storage. Local storage is not an encrypted vault; avoid shared or untrusted browser profiles.
+- Resume file text extraction takes place in the browser. AI-assisted parsing, matching, generation and refinement send relevant content through the Vercel API to Groq over HTTPS.
+- Saved profiles, history, preferences are stored in browser local storage. Local storage is not an encrypted vault; avoid shared or untrusted browser profiles.
 - Optional job URL extraction sends the supplied URL to the AllOrigins proxy. Paste the job description instead if the URL is private or sensitive.
 - Letterly AI does not operate an application backend database. External providers have their own data handling practices, including [Groq's privacy policy](https://groq.com/privacy).
 - Never place a private API key in a Vite `VITE_` environment variable or commit it to the repository. Clear site storage to remove locally saved keys and data.
@@ -87,7 +85,7 @@ Resume file / Job description
             |
    Text extraction & editable profile
             |
-     Groq API (personal key)
+     Vercel API → Groq (server key)
             |
    Job analysis / ATS-style matching
             |

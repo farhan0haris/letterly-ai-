@@ -74,7 +74,7 @@ export default function About() {
             <div className="tech-card">
               <div className="tech-icon-wrapper"><Shield size={18} /></div>
               <h3>Local Browser Storage</h3>
-              <p>Saved profiles, history and API keys are stored in your browser. Relevant content is sent to Groq for AI processing.</p>
+              <p>Saved profiles and history are stored in your browser. Relevant content is sent through our server endpoint to Groq for AI processing.</p>
             </div>
           </div>
         </section>
@@ -92,7 +92,7 @@ export default function About() {
             <ul>
               <li><strong>No Databases:</strong> We do not run external databases to collect or track your personal resumes or document text.</li>
               <li><strong>Local Storage:</strong> Generated letters and application profiles are saved inside your browser's local memory (`localStorage`).</li>
-              <li><strong>API Keys:</strong> AI features require your own Groq API key. Enter it when prompted; Groq account usage limits and pricing apply.</li>
+              <li><strong>API Keys:</strong> AI features use a server-configured Groq key. Visitors do not need their own key; service usage limits apply.</li>
             </ul>
           </div>
         </section>

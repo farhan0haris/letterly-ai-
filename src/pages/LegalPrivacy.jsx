@@ -22,7 +22,7 @@ export default function PrivacyPolicy() {
 
           <section className="legal-section">
             <h2>2. Resume and Job Description Data</h2>
-            <p>When you upload a resume or paste a job description, the text is extracted and processed locally in your browser. Resume text and job description text are sent to the Groq API solely for the purpose of generating application materials. This data is not stored on any server we operate.</p>
+            <p>When you upload a resume or paste a job description, the text is extracted and processed locally in your browser. Resume text and job description text are sent through our Vercel API to Groq solely for the purpose of generating application materials. The application does not intentionally persist this content in a backend database; hosting and AI providers process requests under their own policies.</p>
           </section>
 
           <section className="legal-section">
@@ -43,7 +43,7 @@ export default function PrivacyPolicy() {
 
           <section className="legal-section">
             <h2>5. Local Storage</h2>
-            <p>Saved documents, resume profiles, application history, preferences and your API key are stored in browser localStorage. Relevant content is sent to Groq for AI operations; optional job URL extraction sends the supplied URL to AllOrigins.</p>
+            <p>Saved documents, resume profiles, application history, preferences are stored in browser localStorage. Relevant content is sent to Groq for AI operations; optional job URL extraction sends the supplied URL to AllOrigins.</p>
           </section>
 
           <section className="legal-section">
@@ -56,7 +56,7 @@ export default function PrivacyPolicy() {
             <ul>
               <li><strong>Groq API:</strong> Used for AI text generation. Resume text and job descriptions are transmitted to Groq's servers during generation.</li>
               <li><strong>AllOrigins:</strong> Receives the job posting URL you provide for text extraction. Avoid submitting private or sensitive URLs.</li>
-              <li><strong>Vercel:</strong> Hosts the static application files.</li>
+              <li><strong>Vercel:</strong> Hosts the application and processes AI requests through a server function.</li>
               <li><strong>Google Fonts:</strong> Loads the Inter typeface.</li>
             </ul>
           </section>
@@ -73,7 +73,7 @@ export default function PrivacyPolicy() {
 
           <section className="legal-section">
             <h2>10. Security</h2>
-            <p>Data transmitted to the Groq API is sent over HTTPS. Your personal API key is stored in localStorage, which is not an encrypted vault. Scripts running on this origin and users with access to the same browser profile may be able to read it. We recommend using your own device.</p>
+            <p>Data transmitted to the Groq API is sent over HTTPS. The application uses a server-configured Groq key, not a key entered by visitors. Browser localStorage is not an encrypted vault. We recommend using your own device.</p>
           </section>
 
           <section className="legal-section">

@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useToast } from '../context/ToastContext';
 import { useHistory } from '../context/HistoryContext';
 import FileUpload from '../components/FileUpload';
-import ApiKeyModal from '../components/ApiKeyModal';
 import { Helmet } from 'react-helmet-async';
 import { useNavigate } from 'react-router-dom';
 import { 
@@ -16,8 +15,7 @@ import {
   generateAppPackage, 
   refineAppDocument 
 } from '../services/groq';
-import { WRITING_TONES, STORAGE_KEYS, DEFAULT_API_KEY } from '../utils/constants';
-import { getItem, setItem } from '../utils/storage';
+import { WRITING_TONES } from '../utils/constants';
 import { exportToPDF, exportToDOCX } from '../utils/pdfExport';
 import { playButtonSound, playSuccessSound } from '../utils/soundDesign';
 import './Workspace.css';
@@ -34,7 +32,6 @@ export default function Workspace() {
 
   // Step state
   const [currentStep, setCurrentStep] = useState(1);
-  const [showApiKeyModal, setShowApiKeyModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [loadingText, setLoadingText] = useState('');
 
@@ -82,28 +79,20 @@ export default function Workspace() {
     }
   }, [activeResume]);
 
-  const getApiKey = () => {
-    return getItem(STORAGE_KEYS.API_KEY) || DEFAULT_API_KEY;
-  };
 
   // --- STEP 1 HANDLERS (Resume Parsing) ---
   const handleResumeFileSelect = async (file, extractedText) => {
     playButtonSound();
     setResumeText(extractedText);
-    const apiKey = getApiKey();
-    if (!apiKey) {
-      setShowApiKeyModal(true);
-      return;
-    }
     
     setLoading(true);
     setLoadingText('Parsing resume layout...');
     try {
-      const parsedData = await extractResumeDetails(apiKey, extractedText);
+      const parsedData = await extractResumeDetails(extractedText);
       setResumeProfile(parsedData);
       addToast('Resume structured successfully!', 'success');
     } catch (err) {
-      addToast('AI parsing failed. Please fill details manually or try again.', 'warning');
+      addToast(err.message || 'AI parsing failed. Please fill details manually or try again.', 'warning');
       console.error(err);
     } finally {
       setLoading(false);
@@ -160,20 +149,15 @@ export default function Workspace() {
       return;
     }
 
-    const apiKey = getApiKey();
-    if (!apiKey) {
-      setShowApiKeyModal(true);
-      return;
-    }
 
     setLoading(true);
     setLoadingText('Extracting job requirements...');
     try {
-      const requirements = await extractJobRequirements(apiKey, jobDetails.jobDescription);
+      const requirements = await extractJobRequirements(jobDetails.jobDescription);
       setParsedJobRequirements(requirements);
       
       setLoadingText('Running ATS Match analysis...');
-      const matchData = await analyzeAtsMatch(apiKey, resumeProfile, requirements);
+      const matchData = await analyzeAtsMatch(resumeProfile, requirements);
       setAtsAnalysis(matchData);
       
       addToast('Job analysis & ATS check complete!', 'success');
@@ -188,17 +172,11 @@ export default function Workspace() {
   // --- STEP 3 HANDLERS (ATS Review) ---
   const handleAtsNext = async () => {
     playButtonSound();
-    const apiKey = getApiKey();
-    if (!apiKey) {
-      setShowApiKeyModal(true);
-      return;
-    }
 
     setLoading(true);
     setLoadingText('Generating workspace application package...');
     try {
       const docs = await generateAppPackage(
-        apiKey,
         resumeProfile,
         parsedJobRequirements,
         jobDetails.companyName,
@@ -221,11 +199,6 @@ export default function Workspace() {
 
   // --- STEP 4 HANDLERS (Refinement & Editing) ---
   const handleRefineDoc = async (instruction) => {
-    const apiKey = getApiKey();
-    if (!apiKey) {
-      setShowApiKeyModal(true);
-      return;
-    }
 
     const docText = editedDocs[activeDocTab];
     if (!docText) return;
@@ -233,11 +206,11 @@ export default function Workspace() {
     setLoading(true);
     setLoadingText('Refining document content...');
     try {
-      const refinedText = await refineAppDocument(apiKey, docText, instruction);
+      const refinedText = await refineAppDocument(docText, instruction);
       setEditedDocs(prev => ({ ...prev, [activeDocTab]: refinedText }));
       addToast('Document updated!', 'success');
     } catch (err) {
-      addToast('Refinement failed. Try again.', 'error');
+      addToast(err.message || 'Refinement failed. Try again.', 'error');
     } finally {
       setLoading(false);
     }
@@ -299,16 +272,6 @@ export default function Workspace() {
         <title>Application Workspace - Letterly AI</title>
       </Helmet>
 
-      {/* API Key Checker Modal */}
-      <ApiKeyModal
-        isOpen={showApiKeyModal}
-        onClose={() => setShowApiKeyModal(false)}
-        onSave={(key) => {
-          setItem(STORAGE_KEYS.API_KEY, key.trim());
-          setShowApiKeyModal(false);
-          addToast('API key saved! Try your action again.', 'success');
-        }}
-      />
 
       {/* Global Processing Loader */}
       {loading && (
