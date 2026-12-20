@@ -1,88 +1,134 @@
-# ⚡ Letterly AI — AI Cover Letter Generator
+<div align="center">
 
-Write better cover letters, faster. Generate personalized, role-tailored cover letters in seconds using Groq AI.
+<img width="100%" alt="Letterly AI — Job application workspace" src="https://capsule-render.vercel.app/api?type=waving&color=0:18181b,100:2563eb&height=190&section=header&text=LETTERLY%20AI&fontSize=52&fontColor=ffffff&fontAlignY=42&desc=Your%20job%20application%20workspace&descAlignY=65&descSize=17" />
 
-![Design](https://img.shields.io/badge/Design-Clean%20%26%20Minimal-000000?style=for-the-badge&logoColor=white)
-![Security](https://img.shields.io/badge/Security-100%25%20Client--Side-10B981?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-0071E3?style=for-the-badge)
+**From resume to application — one connected workspace.**
 
----
+Analyze the role. Understand your match. Write with confidence.
 
-## ✨ Features
+![React](https://img.shields.io/badge/React-18181b?style=for-the-badge&logo=react)
+![Vite](https://img.shields.io/badge/Vite-18181b?style=for-the-badge&logo=vite)
+![Groq](https://img.shields.io/badge/Groq-18181b?style=for-the-badge)
+![BYOK](https://img.shields.io/badge/BYOK-2563eb?style=for-the-badge)
 
-- **AI-Powered Generation**: Leverages Groq AI (Llama 3.3 70B) to analyze your resume and draft a tailored cover letter for any job description.
-- **Multiple Writing Tones**: Choose between Professional, Formal, Friendly, Confident, Concise, or Persuasive tones.
-- **Local Resume Parsing**: Upload PDF, DOCX, or TXT resumes directly to extract your profile and skills safely in your browser.
-- **Formatted PDF Export**: Download your final cover letter as a clean, professionally formatted PDF or Word document.
-- **Copy & Edit**: Edit content directly in the browser or copy to your clipboard with one click.
-- **Local Application History**: Saved applications stay cached offline in your browser's local storage for easy retrieval.
-- **Light & Dark Mode**: Refined theme system built for high readability.
+[Features](#features) · [Quick start](#quick-start) · [Privacy](#privacy--security) · [Architecture](#architecture)
+
+</div>
 
 ---
 
-## 🔒 Privacy & Security Model
+## Overview
 
-Letterly AI is engineered with strict **client-side privacy** principles:
+Letterly AI is a local-first job application workspace that turns resume information and job descriptions into structured insights and tailored application documents. It uses Groq for AI processing and keeps saved profiles and application history in the browser, without an application-owned backend database.
 
-- **100% Client-Side**: All file parsing, form data, and generated letters stay stored exclusively inside your browser's `localStorage`.
-- **Zero Backend Databases**: No server-side databases, accounts, or analytics tracking your personal information.
-- **Direct API Connection**: When using your own Groq API key, requests are sent directly to Groq's endpoints without third-party logging.
+## Features
 
----
+<div align="center">
+<table>
+<tr>
+<td width="50%" align="center"><h3>01 / Resume intelligence</h3><p>Extract text from PDF, DOCX or TXT files and organize skills, education, experience, projects and certifications into an editable profile.</p></td>
+<td width="50%" align="center"><h3>02 / Job analysis</h3><p>Extract requirements, keywords, responsibilities and preferred skills from a job description.</p></td>
+</tr>
+<tr>
+<td align="center"><h3>03 / ATS-style matching</h3><p>Review an AI-estimated match score, matched skills, skill gaps and improvement suggestions.</p></td>
+<td align="center"><h3>04 / Application package</h3><p>Generate cover letters, application emails and LinkedIn outreach messages tailored to a role.</p></td>
+</tr>
+<tr>
+<td align="center"><h3>05 / Refine & export</h3><p>Edit, refine, copy and export generated documents using the available document tools.</p></td>
+<td align="center"><h3>06 / Personal workspace</h3><p>Reuse saved resume profiles, revisit application history and switch between light and dark themes.</p></td>
+</tr>
+</table>
+</div>
 
-## 🔑 Groq API Keys
+AI-generated matches are estimates, not official employer ATS scores. Review every generated document for accuracy before submitting it.
 
-Letterly AI includes a shared fallback API key out of the box so you can start generating immediately.
+## Quick start
 
-To use your own API key for unlimited speed and rate limits:
-1. Open **Settings** or click the **API Key** button.
-2. Paste your personal Groq API key (available at [consolegroq.com](https://console.groq.com/keys)).
-3. Your key is stored securely in your local browser storage.
+Install a Node.js version supported by the project's Vite version, then run:
 
----
+```bash
+git clone https://github.com/farhan0haris/letterly-ai-.git
+cd letterly-ai-
+npm install
+npm run dev
+```
 
-## 🚀 Quick Start
+Open `http://localhost:5173`.
 
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/farhan0haris/letterly-ai-.git
-   cd letterly-ai-
-   ```
+### Configure your API key
 
-2. **Install Dependencies**:
-   ```bash
-   npm install
-   ```
+1. Create a personal API key in the [Groq Console](https://console.groq.com/keys).
+2. Enter it in the application's API key prompt.
+3. Retry the AI action.
 
-3. **Start Local Dev Server**:
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:5173/` in your browser.
+Letterly AI uses a **bring-your-own-key (BYOK)** model. No shared fallback key is bundled with the application. Groq usage limits and pricing apply to your own account.
 
----
+To create and preview a production build:
 
-## 🛠️ Tech Stack
+```bash
+npm run build
+npm run preview
+```
 
-- **Framework**: React 19, Vite 8, React Router v7
-- **Styling**: Vanilla CSS (Custom Design System, Zero CSS Frameworks)
-- **AI Engine**: Groq API — Llama 3.3 70B Versatile
-- **Document Parsing**: `pdfjs-dist`, `mammoth`
-- **PDF Export**: `jspdf`
-- **Icons**: `lucide-react`
+## Privacy & security
 
----
+- Resume file text extraction takes place in the browser. AI-assisted parsing, matching, generation and refinement send relevant content to Groq over HTTPS.
+- Saved profiles, history, preferences and your API key are stored in browser local storage. Local storage is not an encrypted vault; avoid shared or untrusted browser profiles.
+- Optional job URL extraction sends the supplied URL to the AllOrigins proxy. Paste the job description instead if the URL is private or sensitive.
+- Letterly AI does not operate an application backend database. External providers have their own data handling practices, including [Groq's privacy policy](https://groq.com/privacy).
+- Never place a private API key in a Vite `VITE_` environment variable or commit it to the repository. Clear site storage to remove locally saved keys and data.
 
-## 👤 Developer & Contact
+## Architecture
 
-Created by **Farhan Haris**.
+```text
+Resume file / Job description
+            |
+      Browser workspace
+            |
+   Text extraction & editable profile
+            |
+     Groq API (personal key)
+            |
+   Job analysis / ATS-style matching
+            |
+    Application package & refinement
+            |
+       Edit / Export / Save locally
+```
 
-- **Email**: [farhanharis100@gmail.com](mailto:farhanharis100@gmail.com)
-- **GitHub**: [github.com/farhan0haris](https://github.com/farhan0haris)
-- **Instagram**: [@_farhan.haris](https://instagram.com/_farhan.haris)
+```text
+src/
+  components/   Shared UI and API key prompt
+  context/      Theme, history and toast state
+  pages/        Workspace, dashboard, history and settings
+  services/     Groq-powered AI operations and resume parsing
+  utils/        Storage, prompts and document export
+```
 
----
+## Technology stack
 
-## 📄 License
+<div align="center">
+<img alt="React, Vite, JavaScript, HTML and CSS" src="https://skillicons.dev/icons?i=react,vite,js,html,css&theme=dark" />
+</div>
 
-Distributed under the MIT License. Feel free to use and adapt!
+| Layer | Technology |
+| --- | --- |
+| Interface | React, React Router, custom CSS |
+| Build tooling | Vite |
+| AI | Groq API, Llama model configured in the service |
+| Resume extraction | PDF.js, Mammoth |
+| PDF export | jsPDF |
+| Storage | Browser localStorage |
+| Icons | Lucide React |
+
+## Developer
+
+<div align="center">
+
+Built by **Farhan Haris**
+
+[GitHub](https://github.com/farhan0haris) · [LinkedIn](https://www.linkedin.com/in/farhan-haris-2651a5323/) · [Email](mailto:farhanharis100@gmail.com)
+
+<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:18181b,100:2563eb&height=90&section=footer" />
+
+</div>
