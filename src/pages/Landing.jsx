@@ -32,8 +32,8 @@ export default function Landing() {
 
   const faqs = [
     { id: 'faq-1', q: 'What is Letterly AI?', a: 'Letterly AI is an AI-powered cover letter generator designed to help job seekers generate tailored cover letters, application emails, and recruiter messages based on their resume and job description.' },
-    { id: 'faq-2', q: 'How does resume upload work?', a: 'Upload your PDF, DOCX, or TXT resume. The text is processed directly on your device to create your application profile.' },
-    { id: 'faq-3', q: 'Where is my data stored?', a: 'All resume details, saved profiles, and generated cover letters remain stored strictly inside your browser\'s local storage. No server databases are used.' },
+    { id: 'faq-2', q: 'How does resume upload work?', a: 'Upload your PDF, DOCX, or TXT resume. File text is extracted on your device and sent to Groq to create your application profile.' },
+    { id: 'faq-3', q: 'Where is my data stored?', a: 'Saved profiles and documents are kept in your browser. Relevant content is sent to Groq for AI processing; optional job URL extraction uses AllOrigins.' },
     { id: 'faq-4', q: 'Can I export my cover letter?', a: 'Yes. You can copy the generated text directly to your clipboard or download it as a formatted PDF file.' }
   ];
 
@@ -65,7 +65,7 @@ export default function Landing() {
             <div className="hero-trust">
               <span>⚡ Fast & Instant</span>
               <span className="trust-sep" />
-              <span>🔒 Client-Side Privacy</span>
+              <span>🔒 Local-first storage</span>
               <span className="trust-sep" />
               <span>📄 PDF Download</span>
             </div>
