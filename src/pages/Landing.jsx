@@ -23,41 +23,24 @@ export default function Landing() {
   return (
     <div className="landing-page editorial-home">
       <Helmet><title>Letterly AI — Make your next move.</title><meta name="description" content="A thoughtful job application workspace: resume intelligence, role matching, tailored documents and application tracking." /></Helmet>
-      <section className="edition-hero container">
-        <div className="edition-topline"><span>LETTERLY / APPLICATION STUDIO</span><span>EST. 2026 · ISSUE 01</span></div>
-        <div className="edition-grid">
-          <div className="edition-copy">
-            <p className="editorial-kicker"><span className="edition-dot" /> THE ART OF APPLYING</p>
-            <h1>Good work.<br/>Better <em>words.</em></h1>
-            <p className="edition-lede">Your experience deserves more than a template. Turn what you have done into an application that sounds like you.</p>
-            <div className="edition-actions"><Link to="/workspace" className="btn btn-primary">Start an application <ArrowUpRight size={19}/></Link><a href="#how-it-works" className="edition-text-link">Explore the process <ArrowRight size={15}/></a></div>
-            <p className="edition-note">No visitor API key required · Edit every word · Save locally</p>
+      <section className="folio-hero container">
+        <div className="folio-meta"><span>LETTERLY® / CAREER INSTRUMENTS</span><span>01—06 / DOCUMENT SYSTEM</span></div>
+        <div className="folio-headline"><h1>MAKE<br/><span>YOUR</span> MOVE<span className="folio-period">.</span></h1><div className="folio-side"><p>THE APPLICATION<br/>IS YOUR OPENING LINE.</p><p>Build a complete, considered job application from the experience you already have.</p><Link to="/workspace" className="btn btn-primary">Enter the workspace <ArrowUpRight size={20}/></Link></div></div>
+        <div className="folio-desk">
+          <div className="folio-desk-index"><span>APPLICATION OBJECTS</span><strong>06</strong><p>One opportunity.<br/>Six documents.</p><span>ILLUSTRATIVE PREVIEW / 001</span></div>
+          <div className="folio-document-stack" aria-label="Illustrative sample application documents">
+            <div className="folio-sheet folio-sheet-back"><span>03 / RECRUITER EMAIL</span><i/><i/><i/></div>
+            <div className="folio-sheet folio-sheet-mid"><span>02 / SHORT LETTER</span><i/><i/><i/></div>
+            <article className="folio-sheet folio-sheet-front"><div className="folio-sheet-top"><span>01 / COVER LETTER</span><FileText size={20}/></div><h2>To the next<br/>opportunity.</h2><p>Dear hiring team,</p><p>My work brings together technical thinking and a genuine interest in the people who use what we build.</p><div className="folio-rule"/><p className="folio-handnote">Make it yours.</p></article>
           </div>
-          <div className="edition-art" aria-label="Illustrative application document preview">
-            <span className="art-caption">FIG. 01 — FROM EXPERIENCE TO EXPRESSION</span>
-            <div className="paper-back" aria-hidden="true"/>
-            <article className="letter-paper">
-              <div className="paper-top"><span>APPLICATION / DRAFT</span><FileText size={19}/></div>
-              <div className="paper-rule"/>
-              <p className="paper-name">Dear hiring team,</p>
-              <p>Great work begins with curiosity, care, and the willingness to make things better.</p>
-              <p>My experience brings together <mark>technical thinking</mark> and a genuine interest in the people who use what we build.</p>
-              <div className="paper-lines" aria-hidden="true"><i/><i/><i/></div>
-              <p className="paper-signature">Your next chapter.</p>
-              <div className="paper-bottom">LETTERLY STUDIO <span>01 / 06</span></div>
-            </article>
-            <div className="art-note"><Check size={16}/><span>Thoughtfully tailored.<br/><strong>Always yours to edit.</strong></span></div>
-          </div>
+          <div className="folio-desk-note"><span className="folio-stamp">EDIT<br/>REVIEW<br/>SEND ↗</span><p>Not a template.<br/>A starting point.</p></div>
         </div>
-        <div className="edition-footline"><span>RESUME INTELLIGENCE</span><span>ROLE ALIGNMENT</span><span>APPLICATION WRITING</span><span>CAREER TRACKING</span></div>
+        <div className="folio-meta folio-bottom"><span>NO VISITOR API KEY REQUIRED</span><span>YOUR WORDS. YOUR DECISION.</span></div>
       </section>
-      <section id="how-it-works" className="edition-section container">
-        <div className="edition-section-intro"><span className="editorial-kicker">01 / THE PROCESS</span><h2>From first draft<br/>to <em>next chapter.</em></h2><p>One connected process, from understanding your experience to keeping track of the opportunities that matter.</p></div>
-        <div className="chapter-list">{chapters.map(([num,title,description]) => <article className="chapter-row" key={num}><span className="chapter-num">{num}</span><h3>{title}</h3><p>{description}</p><ArrowUpRight size={19} aria-hidden="true"/></article>)}</div>
-      </section>
-      <section className="edition-feature container"><div className="feature-editorial-panel"><span className="editorial-kicker">02 / THE WRITING ROOM</span><h2>One role.<br/><em>Six ways to connect.</em></h2><p>Not just a cover letter. Build a complete application package, with the flexibility to make each document your own.</p><Link to="/workspace" className="btn btn-primary">Open the studio <ArrowUpRight size={18}/></Link></div><div className="document-index">{['Cover letter','Short cover letter','Recruiter email','Application email','LinkedIn connection note','LinkedIn follow-up'].map((label,i)=><div key={label}><span>{String(i+1).padStart(2,'0')}</span><FileText size={19}/><strong>{label}</strong></div>)}</div></section>
+      <section id="how-it-works" className="folio-process container"><div className="folio-section-title"><span className="editorial-kicker">01 / WORKFLOW</span><h2>Build the<br/>case for you.</h2><p>Four chapters. One connected workspace.</p></div><div className="folio-chapters">{chapters.map(([num,title,description])=><article key={num} className="folio-chapter"><span>{num} /</span><h3>{title}</h3><p>{description}</p></article>)}</div></section>
+      <section className="folio-library container"><div className="folio-section-title"><span className="editorial-kicker">02 / OUTPUT</span><h2>The document index.</h2><Link to="/workspace" className="edition-text-link">Open workspace <ArrowRight size={16}/></Link></div><div className="folio-doc-grid">{['Cover letter','Short cover letter','Recruiter email','Application email','LinkedIn connection note','LinkedIn follow-up'].map((label,i)=><div key={label} className="folio-doc"><span>DOC / {String(i+1).padStart(2,'0')}</span><FileText size={26}/><h3>{label}</h3></div>)}</div></section>
       <section className="edition-section edition-faq container"><div className="edition-section-intro"><span className="editorial-kicker">03 / THE DETAILS</span><h2>Good to know.</h2><p>A few things before you begin.</p></div><div className="faq-list">{faqs.map(([q,a],i)=><div className="faq-item" key={q}><button type="button" className="faq-question-btn" aria-expanded={openFaq===i} aria-controls={'question-'+i} onClick={()=>setOpenFaq(openFaq===i?null:i)}>{q}<ChevronDown size={18}/></button><p id={'question-'+i} hidden={openFaq!==i} className="edition-answer">{a}</p></div>)}</div></section>
-      <section className="edition-end container"><span className="editorial-kicker">THE NEXT PAGE IS YOURS.</span><h2>Make your<br/><em>next move.</em></h2><Link to="/workspace" className="btn btn-primary">Start writing <ArrowUpRight size={19}/></Link></section>
+      <section className="edition-end container"><span className="editorial-kicker">THE NEXT PAGE IS YOURS.</span><h2>YOUR NEXT<br/>CHAPTER<span className="folio-period">.</span></h2><Link to="/workspace" className="btn btn-primary">Start writing <ArrowUpRight size={19}/></Link></section>
     </div>
   );
 }

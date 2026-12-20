@@ -285,7 +285,7 @@ export default function Workspace() {
       )}
 
       <div className="container workspace-container">
-        <header className="workspace-masthead"><div><span className="editorial-kicker">THE APPLICATION STUDIO / 01—05</span><h1>Make your next move.</h1></div><span className="workspace-progress-label">Chapter {String(currentStep).padStart(2, '0')} of 05</span></header>
+        <header className="workspace-masthead"><div><span className="editorial-kicker">LETTERLY / WORKBENCH</span><h1>Application workbench.</h1></div><span className="workspace-progress-label">Chapter {String(currentStep).padStart(2, '0')} of 05</span></header>
         {/* Workspace Stepper */}
         <div className="workspace-stepper">
           {[
