@@ -357,3 +357,92 @@ input:focus,textarea:focus,select:focus {box-shadow:0 0 0 2px var(--color-primar
 @media(max-width:768px){.folio-headline{grid-template-columns:1fr}.folio-headline h1{font-size:clamp(64px,14vw,110px);line-height:.88}.folio-side{max-width:100%;padding-top:8px}.folio-desk{min-height:0}.folio-document-stack{min-height:360px}.folio-sheet-front{min-height:290px}.folio-section-title{display:block}.folio-doc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.folio-route-header{grid-template-columns:minmax(0,1fr) 95px;gap:12px;padding:20px}.folio-route-header h1{font-size:clamp(38px,8vw,64px)}.folio-route-header .folio-object{width:95px;height:105px;transform:scale(.75);transform-origin:center}.settings-container{grid-template-columns:1fr}.about-section{grid-template-columns:1fr;gap:10px}.about-section .section-heading{font-size:27px}.workspace-container{display:block}.folio-workspace-rail{position:static;margin:20px 0}.folio-rail-object{display:none}.workspace-stepper{flex-direction:row;overflow:auto;padding:0;gap:0}.step-bubble{flex:1 0 78px;width:auto;min-height:70px;flex-direction:column;justify-content:center;padding:8px 5px;border-bottom:1px solid var(--color-border)}.step-bubble .step-label{font-size:10px}.workspace-card{padding:20px 16px}.resume-source-row,.ats-score-display-row,.form-double-col,.form-triple-col{grid-template-columns:1fr}.workspace-text-editor{min-height:300px}.form-column{padding:12px}.folio-legal-page .folio-route-header{grid-template-columns:minmax(0,1fr) 95px}.settings-masthead,.about-header-block{grid-template-columns:minmax(0,1fr) 95px}}
 @media(max-width:420px){.folio-headline h1{font-size:clamp(52px,13.5vw,65px)}.folio-meta{font-size:8px;overflow-wrap:anywhere}.folio-document-stack{min-height:330px}.folio-sheet{width:78%;padding:14px}.folio-sheet-front h2{font-size:30px}.folio-sheet-back{transform:translate(20px,-8px) rotate(9deg)}.folio-sheet-mid{transform:translate(-20px,3px) rotate(-9deg)}.folio-route-header,.settings-masthead,.about-header-block,.folio-legal-page .folio-route-header{grid-template-columns:1fr}.folio-route-header .folio-object{display:none}.stat-card{padding:14px;min-height:115px}.stat-label{font-size:10px}.folio-chapter{padding:12px}.folio-chapter h3{font-size:25px}.folio-doc{padding:12px}.folio-doc h3{font-size:21px}.workspace-masthead{flex-direction:column;align-items:start}.workspace-footer-ctas .btn{flex:1;justify-content:center}.workspace-footer-ctas .btn:last-child{margin-left:0}.url-scraper-row{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.folio-sheet,.folio-object-stage{transition:none!important;animation:none!important}}
+
+
+/* FOLIO color discipline — 60% foundation, 30% supporting ink, 10% accent.
+   Ratios describe visual emphasis, not literal per-screen pixel quotas.
+   Semantic success/error colors remain reserved for feedback. */
+:root {
+  --folio-60:#f1edf5;
+  --folio-60-paper:#faf7fc;
+  --folio-30:#352044;
+  --folio-30-soft:#d9cde7;
+  --folio-30-muted:#e6dfee;
+  --folio-10:#9b304d;
+  --folio-10-soft:#f3a59c;
+  --folio-on-30:#fff3f5;
+  --folio-on-10:#fff;
+  --color-bg:var(--folio-60);
+  --color-card:var(--folio-60-paper);
+  --color-bg-secondary:var(--folio-30-muted);
+  --color-card-hover:var(--folio-30-muted);
+  --color-text:var(--folio-30);
+  --color-primary:var(--folio-30);
+  --color-accent:var(--folio-10);
+  --color-accent-blue:var(--folio-10);
+  --color-accent-hover:#78213d;
+  --color-primary-light:#f2e0e6;
+  --color-border:#d3c8dc;
+  --color-divider:#e2d9e8;
+  --color-nav-bg:rgba(241,237,245,.97);
+}
+[data-theme='dark'] {
+  --folio-60:#21182c;
+  --folio-60-paper:#30253d;
+  --folio-30:#c7b4df;
+  --folio-30-soft:#493650;
+  --folio-30-muted:#2a2036;
+  --folio-10:#f3a59c;
+  --folio-10-soft:#f3a59c;
+  --folio-on-30:#352044;
+  --folio-on-10:#352044;
+  --color-bg:var(--folio-60);
+  --color-card:var(--folio-60-paper);
+  --color-bg-secondary:var(--folio-30-muted);
+  --color-card-hover:#3b2c49;
+  --color-text:#f4eaf4;
+  --color-primary:#f4eaf4;
+  --color-accent:var(--folio-10);
+  --color-accent-blue:var(--folio-10);
+  --color-accent-hover:#ffc5bb;
+  --color-primary-light:#4b2d43;
+  --color-border:#594863;
+  --color-divider:#44364f;
+  --color-nav-bg:rgba(33,24,44,.97);
+}
+/* Foundation: uninterrupted reading and working surfaces. */
+body,.editorial-home,.workspace-page,.dashboard-page,.history-page,.settings-page,.about-page {background:var(--folio-60)}
+.workspace-card,.folio-route-header,.settings-section,.content-card,.legal-content,.history-table-wrapper,.dashboard-empty-state,.history-empty-state,.stat-card,.folio-doc,.kanban-card {background:var(--folio-60-paper)}
+/* Secondary: large color blocks, structure, and dimensional backdrops. */
+.folio-desk,.edition-art {background-color:var(--folio-30-soft);color:var(--color-text);border-color:var(--color-border)}
+.folio-desk-index,.folio-desk-note {color:var(--color-text)}
+.folio-desk .folio-stamp {border-color:currentColor}
+.folio-sheet-back,.object-layer-back,.letterly-mark,.ats-circle-card,.edition-feature .feature-editorial-panel {background:#352044;color:#fff3f5}
+.folio-sheet-mid,.object-layer-mid,.paper-back {background:#c7b4df;color:#352044}
+.folio-sheet-front,.object-layer-front {background:#fff8eb;color:#352044}
+.folio-object--tracker .object-layer-front,.folio-object--settings .object-layer-front,.folio-object--legal .object-layer-front {background:#fff8eb}
+.folio-object--archive .object-layer-mid {background:#c7b4df}
+.folio-doc:nth-child(3n+1),.stat-card:nth-child(1) {background:var(--folio-30);color:var(--folio-on-30);border-color:var(--folio-30)}
+.folio-doc:nth-child(3n+1) h3,.folio-doc:nth-child(3n+1)>span,.stat-card:nth-child(1) .stat-label,.stat-card:nth-child(1) .stat-value {color:var(--folio-on-30)}
+.folio-doc:nth-child(3n+2),.stat-card:nth-child(2) {background:var(--folio-30-soft);color:var(--color-text);border-color:var(--color-border)}
+.folio-doc:nth-child(3n+2) h3,.folio-doc:nth-child(3n+2)>span,.stat-card:nth-child(2) .stat-label,.stat-card:nth-child(2) .stat-value {color:var(--color-text)}
+.stat-card:nth-child(3) {background:var(--folio-60-paper);color:var(--color-text);border-color:var(--color-border)}
+.stat-card:nth-child(3) .stat-label,.stat-card:nth-child(3) .stat-value {color:var(--color-text)}
+.tech-card:nth-child(2),.form-column,.file-upload-zone,.folio-workspace-rail .workspace-stepper,.kanban-column,.summary-banner,.ats-suggestions-block {background:var(--folio-30-muted)}
+/* Accent: primary actions, active states, small marks — not whole content panels. */
+.btn-primary,.edition-feature .feature-editorial-panel .btn-primary {background:var(--folio-10);color:var(--folio-on-10)}
+.btn-primary:hover,.edition-feature .feature-editorial-panel .btn-primary:hover {background:var(--color-accent-hover);color:var(--folio-on-10)}
+[data-theme='dark'] .btn-primary,[data-theme='dark'] .btn-primary:hover {color:var(--folio-on-10)}
+.folio-headline h1>span:first-of-type {color:var(--color-text)}
+.folio-period,.brand-period,.chapter-num,.folio-step-kicker,.folio-rail-label,.archive-counter,.folio-doc>span,.folio-chapter>span {color:var(--folio-10)}
+.folio-sheet-front .folio-handnote {color:#9b304d}
+.folio-sheet-front .folio-rule {border-color:#d3c8dc}
+.folio-stamp {box-shadow:3px 3px 0 var(--folio-10)}
+.object-layer-front .object-corner {color:#9b304d}
+.object-layer-front .object-serial {color:#6c526d}
+.folio-route-header,.workspace-card {border-top:3px solid var(--folio-10)}
+.kanban-column {border-top:3px solid var(--color-border)}
+.step-bubble.active {border-left-color:var(--folio-10)}
+.step-bubble.active .step-number,.step-bubble.completed .step-number {background:var(--folio-10);border-color:var(--folio-10);color:var(--folio-on-10)}
+.ats-match-circle {border-color:#f3a59c}
+.folio-doc:nth-child(3n+1)>span,.folio-doc:nth-child(3n+2)>span {opacity:.9}
