@@ -74,7 +74,7 @@ export default function About() {
             <div className="tech-card">
               <div className="tech-icon-wrapper"><Shield size={18} /></div>
               <h3>Local Browser Storage</h3>
-              <p>All resume data, history records, and API keys remain saved exclusively inside your browser.</p>
+              <p>Saved profiles, history and API keys are stored in your browser. Relevant content is sent to Groq for AI processing.</p>
             </div>
           </div>
         </section>
@@ -83,7 +83,7 @@ export default function About() {
         <section className="about-section">
           <h2 className="section-heading">
             <Shield size={20} className="heading-icon" />
-            Client-Side Privacy Model
+            Local-First Privacy Model
           </h2>
           <div className="content-card privacy-card">
             <p className="about-description">
@@ -92,7 +92,7 @@ export default function About() {
             <ul>
               <li><strong>No Databases:</strong> We do not run external databases to collect or track your personal resumes or document text.</li>
               <li><strong>Local Storage:</strong> Generated letters and application profiles are saved inside your browser's local memory (`localStorage`).</li>
-              <li><strong>API Keys:</strong> You can optionally supply your own Groq API key in Settings for direct, unthrottled generation.</li>
+              <li><strong>API Keys:</strong> AI features require your own Groq API key. Enter it when prompted; Groq account usage limits and pricing apply.</li>
             </ul>
           </div>
         </section>
