@@ -11,7 +11,7 @@ const Footer = () => {
           <div className="footer-brand">
             <span className="footer-logo">Letterly AI</span>
             <p className="footer-tagline">
-              Generate personalized, ATS-aware cover letters in seconds with AI.
+              A considered workspace for the next chapter of your career.
             </p>
           </div>
 
@@ -19,7 +19,8 @@ const Footer = () => {
           <div className="footer-col">
             <h3 className="footer-col-title">Product</h3>
             <Link to="/">Home</Link>
-            <Link to="/workspace">Generator</Link>
+            <Link to="/workspace">Workspace</Link>
+            <Link to="/dashboard">Tracker</Link>
             <Link to="/history">History</Link>
           </div>
 

@@ -1,231 +1,63 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight, Upload, Sparkles, FileText, Download, Copy, History, Sliders, ChevronDown, Check
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, FileText, Check } from 'lucide-react';
 import './Landing.css';
 
-/* ── FAQ Accordion Item ── */
-const FAQItem = ({ id, question, answer, isOpen, onToggle }) => (
-  <div className={`faq-item ${isOpen ? 'open' : ''}`}>
-    <button
-      className="faq-question-btn"
-      onClick={onToggle}
-      aria-expanded={isOpen}
-      aria-controls={id}
-      type="button"
-    >
-      <span>{question}</span>
-      <ChevronDown className="faq-chevron" size={16} />
-    </button>
-    <div id={id} className="faq-answer-panel" role="region" aria-hidden={!isOpen}>
-      <div className="faq-answer-inner">
-        <p>{answer}</p>
-      </div>
-    </div>
-  </div>
-);
+const chapters = [
+  ['01', 'Collect your story.', 'Import a PDF, DOCX or TXT resume. Review and edit the extracted experience, skills and education.'],
+  ['02', 'Read between the lines.', 'Understand the role, compare skills, and review an AI-estimated ATS match before writing.'],
+  ['03', 'Put it into words.', 'Create six tailored documents. Refine the tone, edit every line, and export when you are ready.'],
+  ['04', 'Keep moving forward.', 'Save the application to your tracker and keep interviews, offers and notes organized.']
+];
+const faqs = [
+  ['Do I need an API key?', 'No. The hosted application uses a server-configured AI service. Usage limits and availability apply.'],
+  ['What can I upload?', 'PDF, DOCX and TXT resumes. You can review and edit your extracted profile before continuing.'],
+  ['Is the ATS score official?', 'No. It is an AI-generated estimate of alignment with the supplied job description, not an employer’s actual ATS score.'],
+  ['Where does my information go?', 'Saved profiles and applications stay in browser storage. Relevant content is sent through the server to Groq for AI processing. Optional job URL extraction uses AllOrigins.'],
+  ['Can I edit and export the results?', 'Yes. Edit or refine generated documents, copy the text, and export using the available PDF or Word-compatible document options.']
+];
 
 export default function Landing() {
   const [openFaq, setOpenFaq] = useState(null);
-
-  const faqs = [
-    { id: 'faq-1', q: 'What is Letterly AI?', a: 'Letterly AI is an AI-powered cover letter generator designed to help job seekers generate tailored cover letters, application emails, and recruiter messages based on their resume and job description.' },
-    { id: 'faq-2', q: 'How does resume upload work?', a: 'Upload your PDF, DOCX, or TXT resume. File text is extracted on your device and sent to Groq to create your application profile.' },
-    { id: 'faq-3', q: 'Where is my data stored?', a: 'Saved profiles and documents are kept in your browser. Relevant content is sent through our server endpoint to Groq for AI processing; optional job URL extraction uses AllOrigins.' },
-    { id: 'faq-4', q: 'Can I export my cover letter?', a: 'Yes. You can copy the generated text directly to your clipboard or download it as a formatted PDF file.' }
-  ];
-
   return (
-    <div className="landing-page">
-      <Helmet>
-        <title>Letterly AI — Write Better Cover Letters, Faster</title>
-        <meta name="description" content="Generate personalized, ATS-friendly cover letters in seconds with AI. Upload your resume, add the job description, and get a tailored application." />
-      </Helmet>
-
-      {/* ════ 1. HERO ════ */}
-      <section className="hero">
-        <div className="container hero-grid">
-          {/* Left Text Column */}
-          <div className="hero-text">
-            <span className="hero-eyebrow">AI COVER LETTER GENERATOR</span>
-            <h1 className="hero-title">Write better cover letters, faster.</h1>
-            <p className="hero-subtitle">
-              Upload your resume, add the job description, and generate a personalized cover letter tailored to the role.
-            </p>
-            <div className="hero-actions">
-              <Link to="/workspace" className="btn btn-primary">
-                Create a Cover Letter <ArrowRight size={16} />
-              </Link>
-              <a href="#how-it-works" className="btn btn-outline">
-                How It Works
-              </a>
-            </div>
-            <div className="hero-trust">
-              <span>⚡ Fast & Instant</span>
-              <span className="trust-sep" />
-              <span>🔒 Local-first storage</span>
-              <span className="trust-sep" />
-              <span>📄 PDF Download</span>
-            </div>
+    <div className="landing-page editorial-home">
+      <Helmet><title>Letterly AI — Make your next move.</title><meta name="description" content="A thoughtful job application workspace: resume intelligence, role matching, tailored documents and application tracking." /></Helmet>
+      <section className="edition-hero container">
+        <div className="edition-topline"><span>LETTERLY / APPLICATION STUDIO</span><span>EST. 2026 · ISSUE 01</span></div>
+        <div className="edition-grid">
+          <div className="edition-copy">
+            <p className="editorial-kicker"><span className="edition-dot" /> THE ART OF APPLYING</p>
+            <h1>Good work.<br/>Better <em>words.</em></h1>
+            <p className="edition-lede">Your experience deserves more than a template. Turn what you have done into an application that sounds like you.</p>
+            <div className="edition-actions"><Link to="/workspace" className="btn btn-primary">Start an application <ArrowUpRight size={19}/></Link><a href="#how-it-works" className="edition-text-link">Explore the process <ArrowRight size={15}/></a></div>
+            <p className="edition-note">No visitor API key required · Edit every word · Save locally</p>
           </div>
-
-          {/* Right Product Preview Mockup */}
-          <div className="hero-preview-wrapper">
-            <div className="product-preview-card">
-              <div className="preview-card-header">
-                <span className="preview-dot" />
-                <span className="preview-dot" />
-                <span className="preview-dot" />
-                <span className="preview-title">Letterly AI Generator</span>
-              </div>
-              <div className="preview-card-body">
-                <div className="preview-input-column">
-                  <div className="preview-field">
-                    <span className="field-label">Target Role</span>
-                    <span className="field-val">Stripe — Senior Frontend Engineer</span>
-                  </div>
-                  <div className="preview-field">
-                    <span className="field-label">Uploaded Resume</span>
-                    <span className="field-val highlight">✓ resume_alex_chen.pdf</span>
-                  </div>
-                  <div className="preview-field">
-                    <span className="field-label">Writing Tone</span>
-                    <span className="field-val">Confident & Professional</span>
-                  </div>
-                </div>
-
-                <div className="preview-divider" />
-
-                <div className="preview-output-column">
-                  <div className="preview-output-header">
-                    <Sparkles size={14} className="sparkle-icon" />
-                    <span>Tailored Cover Letter</span>
-                  </div>
-                  <p className="preview-doc-text">
-                    Dear Hiring Team at Stripe,
-                    <br /><br />
-                    I am excited to apply for the Senior Frontend Engineer position. With 5+ years of experience building high-scale React applications...
-                  </p>
-                  <div className="preview-actions">
-                    <span className="mini-badge">Copy</span>
-                    <span className="mini-badge active">PDF Download</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className="edition-art" aria-label="Illustrative application document preview">
+            <span className="art-caption">FIG. 01 — FROM EXPERIENCE TO EXPRESSION</span>
+            <div className="paper-back" aria-hidden="true"/>
+            <article className="letter-paper">
+              <div className="paper-top"><span>APPLICATION / DRAFT</span><FileText size={19}/></div>
+              <div className="paper-rule"/>
+              <p className="paper-name">Dear hiring team,</p>
+              <p>Great work begins with curiosity, care, and the willingness to make things better.</p>
+              <p>My experience brings together <mark>technical thinking</mark> and a genuine interest in the people who use what we build.</p>
+              <div className="paper-lines" aria-hidden="true"><i/><i/><i/></div>
+              <p className="paper-signature">Your next chapter.</p>
+              <div className="paper-bottom">LETTERLY STUDIO <span>01 / 06</span></div>
+            </article>
+            <div className="art-note"><Check size={16}/><span>Thoughtfully tailored.<br/><strong>Always yours to edit.</strong></span></div>
           </div>
         </div>
+        <div className="edition-footline"><span>RESUME INTELLIGENCE</span><span>ROLE ALIGNMENT</span><span>APPLICATION WRITING</span><span>CAREER TRACKING</span></div>
       </section>
-
-      {/* ════ 2. HOW IT WORKS ════ */}
-      <section id="how-it-works" className="how-it-works-section">
-        <div className="container">
-          <h2 className="section-title text-center">How It Works</h2>
-          <p className="section-subtitle text-center">Three simple steps to a tailored job application.</p>
-
-          <div className="steps-grid">
-            <div className="step-card">
-              <span className="step-number">01</span>
-              <div className="step-icon-box"><Upload size={20} /></div>
-              <h3>Upload Resume</h3>
-              <p>Add your existing PDF, DOCX, or TXT resume to extract your key experience.</p>
-            </div>
-
-            <div className="step-card">
-              <span className="step-number">02</span>
-              <div className="step-icon-box"><FileText size={20} /></div>
-              <h3>Add Job Details</h3>
-              <p>Enter the company name, target position, and paste the job description.</p>
-            </div>
-
-            <div className="step-card">
-              <span className="step-number">03</span>
-              <div className="step-icon-box"><Sparkles size={20} /></div>
-              <h3>Generate & Export</h3>
-              <p>Get a personalized cover letter. Edit, copy, or download as a formatted PDF.</p>
-            </div>
-          </div>
-        </div>
+      <section id="how-it-works" className="edition-section container">
+        <div className="edition-section-intro"><span className="editorial-kicker">01 / THE PROCESS</span><h2>From first draft<br/>to <em>next chapter.</em></h2><p>One connected process, from understanding your experience to keeping track of the opportunities that matter.</p></div>
+        <div className="chapter-list">{chapters.map(([num,title,description]) => <article className="chapter-row" key={num}><span className="chapter-num">{num}</span><h3>{title}</h3><p>{description}</p><ArrowUpRight size={19} aria-hidden="true"/></article>)}</div>
       </section>
-
-      {/* ════ 3. KEY FEATURES ════ */}
-      <section className="features-section">
-        <div className="container">
-          <h2 className="section-title text-center">Key Features</h2>
-          <p className="section-subtitle text-center">Everything you need to apply to roles with confidence.</p>
-
-          <div className="features-grid">
-            <div className="feature-card">
-              <div className="feature-icon"><Sparkles size={20} /></div>
-              <h3>AI-Powered Generation</h3>
-              <p>Craft custom cover letters tailored directly to specific job description requirements using AI.</p>
-            </div>
-
-            <div className="feature-card">
-              <div className="feature-icon"><Sliders size={20} /></div>
-              <h3>Multiple Writing Tones</h3>
-              <p>Choose from Professional, Formal, Friendly, Confident, Concise, or Persuasive tones.</p>
-            </div>
-
-            <div className="feature-card">
-              <div className="feature-icon"><Upload size={20} /></div>
-              <h3>Resume Upload</h3>
-              <p>Upload your PDF, Word, or text resume directly to extract your profile and skills automatically.</p>
-            </div>
-
-            <div className="feature-card">
-              <div className="feature-icon"><Download size={20} /></div>
-              <h3>PDF & Word Export</h3>
-              <p>Export your generated cover letters directly as clean, formatted PDF or Word documents.</p>
-            </div>
-
-            <div className="feature-card">
-              <div className="feature-icon"><Copy size={20} /></div>
-              <h3>Copy & Edit</h3>
-              <p>Directly edit generated content inside the browser or copy text to your clipboard with one click.</p>
-            </div>
-
-            <div className="feature-card">
-              <div className="feature-icon"><History size={20} /></div>
-              <h3>Application History</h3>
-              <p>All generated cover letters and application profiles are saved locally for easy retrieval.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ════ 4. FAQ ════ */}
-      <section className="faq-section">
-        <div className="container">
-          <h2 className="section-title text-center">Frequently Asked Questions</h2>
-          <p className="section-subtitle text-center">Common questions about Letterly AI.</p>
-          <div className="faq-list">
-            {faqs.map((faq) => (
-              <FAQItem
-                key={faq.id}
-                id={faq.id}
-                question={faq.q}
-                answer={faq.a}
-                isOpen={openFaq === faq.id}
-                onToggle={() => setOpenFaq((prev) => (prev === faq.id ? null : faq.id))}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ════ 5. FINAL CTA ════ */}
-      <section className="cta-section">
-        <div className="container text-center">
-          <h2 className="cta-title">Ready to write your next cover letter?</h2>
-          <p className="cta-subtitle">Generate a custom application package tailored to your target role in seconds.</p>
-          <Link to="/workspace" className="btn btn-primary">
-            Create a Cover Letter <ArrowRight size={16} />
-          </Link>
-        </div>
-      </section>
+      <section className="edition-feature container"><div className="feature-editorial-panel"><span className="editorial-kicker">02 / THE WRITING ROOM</span><h2>One role.<br/><em>Six ways to connect.</em></h2><p>Not just a cover letter. Build a complete application package, with the flexibility to make each document your own.</p><Link to="/workspace" className="btn btn-primary">Open the studio <ArrowUpRight size={18}/></Link></div><div className="document-index">{['Cover letter','Short cover letter','Recruiter email','Application email','LinkedIn connection note','LinkedIn follow-up'].map((label,i)=><div key={label}><span>{String(i+1).padStart(2,'0')}</span><FileText size={19}/><strong>{label}</strong></div>)}</div></section>
+      <section className="edition-section edition-faq container"><div className="edition-section-intro"><span className="editorial-kicker">03 / THE DETAILS</span><h2>Good to know.</h2><p>A few things before you begin.</p></div><div className="faq-list">{faqs.map(([q,a],i)=><div className="faq-item" key={q}><button type="button" className="faq-question-btn" aria-expanded={openFaq===i} aria-controls={'question-'+i} onClick={()=>setOpenFaq(openFaq===i?null:i)}>{q}<ChevronDown size={18}/></button><p id={'question-'+i} hidden={openFaq!==i} className="edition-answer">{a}</p></div>)}</div></section>
+      <section className="edition-end container"><span className="editorial-kicker">THE NEXT PAGE IS YOURS.</span><h2>Make your<br/><em>next move.</em></h2><Link to="/workspace" className="btn btn-primary">Start writing <ArrowUpRight size={19}/></Link></section>
     </div>
   );
 }

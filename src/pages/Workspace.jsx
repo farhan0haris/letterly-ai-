@@ -285,6 +285,7 @@ export default function Workspace() {
       )}
 
       <div className="container workspace-container">
+        <header className="workspace-masthead"><div><span className="editorial-kicker">THE APPLICATION STUDIO / 01—05</span><h1>Make your next move.</h1></div><span className="workspace-progress-label">Chapter {String(currentStep).padStart(2, '0')} of 05</span></header>
         {/* Workspace Stepper */}
         <div className="workspace-stepper">
           {[
@@ -313,7 +314,7 @@ export default function Workspace() {
         {/* --- STEP 1: RESUME PROFILE --- */}
         {currentStep === 1 && (
           <div className="workspace-card fade-in">
-            <h2>Step 1: Setup Your Resume Profile</h2>
+            <h2>Your story, first.</h2>
             <p className="subtitle">Upload your resume to extract skills, certifications, and experience. You can edit the results below.</p>
 
             <div className="resume-source-row">
@@ -491,7 +492,7 @@ export default function Workspace() {
         {/* --- STEP 2: JOB DESCRIPTION --- */}
         {currentStep === 2 && (
           <div className="workspace-card fade-in">
-            <h2>Step 2: Enter Job Application Details</h2>
+            <h2>Meet the opportunity.</h2>
             <p className="subtitle">Provide the company details and job description you're applying for.</p>
 
             <div className="form-double-col mt-4">
@@ -602,7 +603,7 @@ export default function Workspace() {
         {/* --- STEP 3: ATS MATCH DETAILS --- */}
         {currentStep === 3 && atsAnalysis && (
           <div className="workspace-card fade-in">
-            <h2>Step 3: ATS Match Analysis</h2>
+            <h2>Find the alignment.</h2>
             <p className="subtitle">We compared your resume details against the job requirements. Note: This is an AI-based estimate.</p>
 
             <div className="ats-score-display-row">
@@ -659,7 +660,7 @@ export default function Workspace() {
         {/* --- STEP 4: GENERATED DOCUMENTS PACKAGE --- */}
         {currentStep === 4 && editedDocs && (
           <div className="workspace-card fade-in">
-            <h2>Step 4: Review Your Application Package</h2>
+            <h2>The writing room.</h2>
             <p className="subtitle">Review, edit, and refine the AI generated documents for this position.</p>
 
             <div className="workspace-doc-layout">
@@ -739,7 +740,7 @@ export default function Workspace() {
         {/* --- STEP 5: TRACK APPLICATION --- */}
         {currentStep === 5 && (
           <div className="workspace-card fade-in">
-            <h2>Step 5: Add Application to Tracker</h2>
+            <h2>Send it forward.</h2>
             <p className="subtitle">Save this application profile to your tracking dashboard to log interviews and offers.</p>
 
             <div className="tracking-setup-form">
