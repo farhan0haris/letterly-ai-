@@ -1,0 +1,27 @@
+name: Verify Letterly
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Check browser bundle for credential patterns
+        run: |
+          if grep -rEq 'gsk_[A-Za-z0-9_-]{20,}|AIza[A-Za-z0-9_-]{30,}' dist; then
+            echo 'Possible credential in browser bundle; investigate without printing its value.'
+            exit 1
+          fi
